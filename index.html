@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cameo NRL Hunter — Stage &amp; Target Guide</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body.light-page {
+      --background: #f6f5f1;
+      --card: #ffffff;
+      --border: #e3e1da;
+      --card-border: #e3e1da;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --primary: #1f513f;
+      --primary-foreground: #ffffff;
+    }
+    .fmt-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .fmt-brown  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .fmt-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .tag-good   { background: #dcfce7; color: #166534; }
+    .tag-spicy  { background: #fef3c7; color: #92400e; }
+    .tag-hard   { background: #fee2e2; color: #991b1b; }
+    .tag-easy   { background: #dbeafe; color: #1e40af; }
+    .tag-rev4   { background: #ede9fe; color: #5b21b6; }
+    .tag-muted  { background: #f1f0ec; color: #52525b; }
+    .steel-svg path { fill: #27272a; fill-rule: evenodd; }
+    select, input[type="number"], input[type="text"] {
+      background-color: #ffffff;
+      color: #18181b;
+      border: 1px solid #d6d3cb;
+    }
+    select:focus, input:focus { outline: 2px solid #1f513f; outline-offset: -1px; }
+    input[type="range"] { accent-color: #1f513f; cursor: pointer; }
+    .nav-btn[aria-selected="true"] {
+      background: #1f513f; color: #ffffff; border-color: #1f513f;
+    }
+    .nav-btn[aria-selected="false"] {
+      background: #ffffff; color: #52525b; border-color: #dfddd6;
+    }
+    .nav-btn[aria-selected="false"]:hover { color: #18181b; }
+  </style>
+</head>
+<body class="light-page bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-5 space-y-4 min-w-0">
+
+    <!-- Clean Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Cameo NRL Hunter — 20-Stage Plan</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            20 stages · <strong>Western NRL Hunter stretch (~490 yd avg)</strong> · Real REV4 Pacific Steel DXF &amp; Targetsmith silhouettes
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-share-link" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#f6f5f1] text-[var(--foreground)] border border-[var(--border)] hover:border-[#1f513f] cursor-pointer">
+            Copy Share Link
+          </button>
+          <button id="btn-export-tsv" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Copy for Google Sheets
+          </button>
+          <button id="btn-reset" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#f6f5f1] text-[var(--foreground)] border border-[var(--border)] hover:opacity-80 cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="toast" class="hidden text-xs px-3 py-2 rounded-lg tag-good font-medium"></div>
+
+      <!-- Single Scannable Match Summary + Distance Mix Bar -->
+      <div id="summary-bar" class="space-y-2.5 pt-1"></div>
+    </header>
+
+    <!-- Simple 3-Tab Switcher -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap" role="tablist">
+      <button class="nav-btn text-xs font-semibold px-4 py-2 rounded-lg border cursor-pointer transition" data-tab="stages" aria-selected="true">
+        Stages &amp; Ideas <span id="nav-stage-ct" class="ml-1 font-mono opacity-85"></span>
+      </button>
+      <button class="nav-btn text-xs font-semibold px-4 py-2 rounded-lg border cursor-pointer transition" data-tab="map" aria-selected="false">
+        Cameo Ridge Map
+      </button>
+      <button class="nav-btn text-xs font-semibold px-4 py-2 rounded-lg border cursor-pointer transition" data-tab="bank" aria-selected="false">
+        All Targets <span class="ml-1 font-mono opacity-85">(78)</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: CLEAN STAGE-BY-STAGE GUIDE -->
+    <section id="panel-stages" class="space-y-3">
+      <!-- Compact Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="stage-filters">
+          <button data-filter="active" class="flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Active (20)</button>
+          <button data-filter="1tar4pos" class="flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">1tar4pos</button>
+          <button data-filter="2tar2pos" class="flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">2tar2pos</button>
+          <button data-filter="4tar1pos" class="flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">4tar1pos</button>
+          <button data-filter="all" class="flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Show Cut Too</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Click any <strong>Try Idea</strong> button to swap, or <strong>Edit</strong> to customize.</span>
+      </div>
+
+      <!-- Active Stage Cards -->
+      <div id="stage-list" class="space-y-3"></div>
+
+      <!-- Cut / Backup Stages Box -->
+      <div id="cut-section" class="space-y-2 pt-2"></div>
+    </section>
+
+    <!-- TAB 2: CAMEO RIDGE MAP -->
+    <section id="panel-map" class="hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">Cameo LRP Walking Order (NE → SW)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Click any pin to see its stage plan. Dashed pins are cut. Red lines mark pins &lt;35 yd apart.</p>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="ridge-svg" viewBox="0 0 760 440" class="w-full min-w-[540px] h-auto rounded-xl border border-[var(--border)] bg-[#faf9f6]"></svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#7e22ce"></span> 1tar4pos</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#b45309"></span> 2tar2pos</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#15803d"></span> 4tar1pos</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:#ca8a04"></span> Parking</span>
+          </div>
+        </div>
+        <div id="map-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 min-w-0"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TARGET INVENTORY & SCALE WALL -->
+    <section id="panel-bank" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">True Inch-Scale Silhouettes</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Every target shape drawn at the same physical scale. Includes the 6 extra REV4 small animals from your Nov 11 email (Raccoon, Squirrel, Marmot).</p>
+          </div>
+        </div>
+        <div id="scale-wall" class="flex flex-wrap items-end gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[#faf9f6]"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="bank-filters">
+            <button data-bf="all" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">All (78)</button>
+            <button data-bf="used" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">In Match</button>
+            <button data-bf="spare" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Spares</button>
+            <button data-bf="rev4" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">REV4 Added (12)</button>
+            <button data-bf="heavy" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">3-Slot Large (7)</button>
+          </div>
+          <input id="bank-search" type="text" placeholder="Filter by animal or ID..." class="text-xs px-3 py-1.5 rounded-lg w-full sm:w-52" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2.5 font-semibold">Shape</th>
+                <th class="py-2 px-2.5 font-semibold">Target</th>
+                <th class="py-2 px-2.5 font-semibold">Size (in)</th>
+                <th class="py-2 px-2.5 font-semibold">Slots</th>
+                <th class="py-2 px-2.5 font-semibold">Sweet Spot</th>
+                <th class="py-2 px-2.5 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="bank-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+// ============================================================
+// 1. REAL SVG SILHOUETTES (23 exact REV4 DXFs + confirmed Targetsmith + traced Bear)
+// ============================================================
+const SILHOUETTES = {
+  "B16":{vb:"0 0 100 70.65",d:"M48.5,18.2L51.6,18.2L51.6,11.9L48.5,11.9Z M0.0,44.1L1.5,47.1L5.8,48.9L6.4,52.0L7.8,54.5L10.0,55.6L11.8,57.5L15.8,54.7L17.1,51.9L19.3,50.5L20.7,47.3L24.1,50.2L26.0,50.9L27.7,54.0L29.7,55.5L29.7,62.4L26.5,68.9L26.7,70.0L27.9,70.5L33.4,70.5L35.3,69.8L36.5,66.4L36.8,61.6L40.1,55.3L42.5,63.2L40.4,69.8L42.2,70.6L48.7,70.3L50.0,66.5L49.6,61.3L51.7,54.8L51.3,49.8L55.1,49.3L64.4,50.2L67.1,49.4L72.4,46.6L76.0,54.8L76.3,57.2L74.7,62.7L71.2,67.7L70.7,69.5L72.1,70.5L78.8,70.4L81.2,66.5L82.3,61.4L84.8,56.2L85.2,50.2L87.7,53.2L91.0,57.1L92.4,61.6L92.4,64.8L90.3,68.6L90.4,70.1L91.8,70.6L98.0,70.4L98.9,69.5L99.9,66.1L98.9,58.7L99.3,51.8L97.3,47.8L96.9,45.6L99.4,38.5L99.8,33.3L98.8,29.2L95.8,23.4L92.9,21.0L85.9,17.5L69.1,12.7L59.9,8.3L56.8,5.5L53.2,3.3L47.4,1.2L42.2,0.1L35.3,0.7L27.5,4.4L22.9,8.4L19.6,13.1L15.3,13.5L12.2,15.2L10.4,17.2L9.3,19.8L7.9,18.8L7.9,16.4L6.7,16.3L5.5,17.1L4.3,19.5L4.3,22.9L1.4,25.8L0.2,29.6L0.2,32.1L1.3,34.8Z"},
+  "B24":{vb:"0 0 100 70.65",d:"M24.0,23.8L26.1,23.8L26.1,19.6L24.0,19.6Z M49.0,14.2L51.1,14.2L51.1,10.0L49.0,10.0Z M74.0,23.8L76.1,23.8L76.1,19.6L74.0,19.6Z M0.0,44.1L1.5,47.1L5.8,48.9L6.4,52.0L7.8,54.5L10.0,55.6L11.8,57.5L15.8,54.7L17.1,51.9L19.3,50.5L20.7,47.3L24.1,50.2L26.0,50.9L27.7,54.0L29.7,55.5L29.7,62.4L26.5,68.9L26.7,70.0L27.9,70.5L33.4,70.5L35.3,69.8L36.5,66.4L36.8,61.6L40.1,55.3L42.5,63.2L40.4,69.8L42.2,70.6L48.7,70.3L50.0,66.5L49.6,61.3L51.7,54.8L51.3,49.8L55.1,49.3L64.4,50.2L67.1,49.4L72.4,46.6L76.0,54.8L76.3,57.2L74.7,62.7L71.2,67.7L70.7,69.5L72.1,70.5L78.8,70.4L81.2,66.5L82.3,61.4L84.8,56.2L85.2,50.2L87.7,53.2L91.0,57.1L92.4,61.6L92.4,64.8L90.3,68.6L90.4,70.1L91.8,70.6L98.0,70.4L98.9,69.5L99.9,66.1L98.9,58.7L99.3,51.8L97.3,47.8L96.9,45.6L99.4,38.5L99.8,33.3L98.8,29.2L95.8,23.4L92.9,21.0L85.9,17.5L69.1,12.7L59.9,8.3L56.8,5.5L53.2,3.3L47.4,1.2L42.2,0.1L35.3,0.7L27.5,4.4L22.9,8.4L19.6,13.1L15.3,13.5L12.2,15.2L10.4,17.2L9.3,19.8L7.9,18.8L7.9,16.4L6.7,16.3L5.5,17.1L4.3,19.5L4.3,22.9L1.4,25.8L0.2,29.6L0.2,32.1L1.3,34.8Z"},
+  "BULL":{vb:"0 0 100 72.87",d:"M27.6,22.4L29.7,22.4L29.7,18.2L27.6,18.2Z M52.6,22.0L54.7,22.0L54.7,17.9L52.6,17.9Z M77.6,22.4L79.7,22.4L79.7,18.2L77.6,18.2Z M0.0,5.8L1.6,10.2L6.0,13.4L4.6,15.7L0.3,19.5L0.4,23.9L3.6,26.2L8.2,25.8L11.4,27.5L15.3,32.7L16.4,38.1L20.0,45.6L23.2,49.2L24.9,60.5L23.8,65.6L21.2,70.6L21.7,72.2L26.9,72.6L29.3,71.8L29.5,68.5L30.5,66.8L30.3,59.6L32.3,52.1L34.0,58.8L34.3,62.0L33.7,66.0L31.8,70.2L31.7,71.8L32.8,72.6L35.3,72.8L38.9,72.7L40.2,72.0L40.2,68.7L41.0,67.3L39.8,62.7L39.6,58.4L40.5,54.2L40.5,49.7L41.7,47.6L46.5,47.5L58.2,49.2L72.3,48.3L73.6,59.4L72.5,65.4L69.8,70.6L70.0,71.9L71.0,72.4L77.0,72.6L78.8,71.6L78.7,68.9L79.6,67.5L78.7,62.2L79.5,56.3L81.8,50.0L81.2,54.3L81.8,56.2L83.2,57.0L87.2,56.6L88.1,54.8L87.5,50.4L89.8,56.4L90.8,61.9L90.5,66.2L88.7,70.3L88.5,71.9L90.0,72.7L94.2,72.9L96.8,72.6L97.7,71.6L97.4,68.7L98.3,67.1L97.2,62.2L96.9,57.7L99.3,45.5L98.6,38.5L99.9,31.4L99.9,26.9L99.0,22.4L97.3,18.4L94.9,15.1L91.9,12.5L89.4,11.2L86.8,10.9L67.3,12.5L51.7,12.7L38.8,10.6L33.6,7.9L30.1,6.9L25.5,6.8L21.2,8.2L19.8,6.8L15.1,4.7L14.7,5.9L15.5,7.5L13.1,6.5L11.7,4.7L11.4,2.9L12.7,0.7L12.4,0.0L9.8,1.1L8.2,3.3L8.0,6.0L9.1,8.6L6.2,7.8L4.2,5.6L3.9,3.3L5.4,0.8L5.1,0.3L3.3,0.6L1.4,2.0Z"},
+  "CAM":{vb:"0 0 100 101.92",d:"M44.6,18.6L47.7,18.6L47.7,12.3L44.6,12.3Z M0.0,1.9L11.4,27.7L13.4,28.7L22.3,28.7L24.7,32.8L27.9,33.5L27.7,99.0L28.9,101.6L40.0,101.9L41.7,100.8L41.8,75.4L58.9,75.9L60.9,73.8L61.1,69.2L63.2,67.5L84.0,73.0L87.2,73.1L91.2,70.9L94.3,66.2L95.6,62.7L97.2,62.0L98.4,60.4L99.8,56.2L99.6,52.1L97.5,49.8L46.1,37.6L43.0,37.8L40.5,39.8L40.4,33.5L44.3,32.8L46.2,28.8L65.0,28.5L66.3,28.0L66.8,27.0L66.4,25.3L48.0,0.5L46.1,0.0L2.2,0.0L0.6,0.5Z"},
+  "COW":{vb:"0 0 100 70.28",d:"M29.0,19.2L31.1,19.2L31.1,15.1L29.0,15.1Z M54.0,18.8L56.1,18.8L56.1,14.6L54.0,14.6Z M79.0,19.2L81.1,19.2L81.1,15.1L79.0,15.1Z M0.0,19.2L0.8,21.8L3.7,23.4L6.3,23.8L9.4,23.0L14.6,23.1L17.6,27.9L21.2,39.1L24.4,42.8L25.9,57.5L24.6,63.0L21.9,67.4L21.8,68.6L22.5,69.2L27.6,69.5L29.9,68.5L30.0,65.4L30.7,63.8L30.6,57.0L32.6,49.8L34.3,56.1L34.5,60.2L34.0,63.7L32.2,67.4L32.0,69.5L36.1,70.3L39.1,69.9L40.1,69.2L40.6,64.2L39.6,60.1L39.4,55.7L40.4,46.3L40.7,44.9L41.7,44.4L58.4,46.7L68.9,45.3L70.3,45.6L73.1,49.0L75.7,50.4L76.0,52.3L75.2,60.0L71.3,67.8L71.4,68.7L72.3,69.2L77.6,69.4L79.7,68.5L80.0,65.8L81.0,64.5L81.0,59.9L82.1,55.0L85.2,47.3L86.1,47.2L89.9,55.1L91.3,60.1L91.3,63.7L89.4,67.6L89.3,69.4L91.2,70.2L95.4,70.1L97.1,69.7L97.8,68.5L97.6,65.7L98.4,63.8L97.2,55.1L98.1,47.0L100.0,41.2L99.0,32.5L99.8,21.0L99.0,18.0L96.7,13.3L94.6,10.7L92.1,9.1L87.5,8.3L71.6,9.7L52.5,9.9L29.8,9.0L26.7,8.1L29.8,5.1L30.0,3.6L29.1,2.6L26.0,2.0L22.4,3.2L19.4,0.6L16.1,0.0L13.7,0.7L10.4,3.3L6.3,2.0L2.8,3.4L2.4,4.7L3.5,6.7L5.3,8.1L7.7,8.6L5.2,13.4L0.5,17.1Z"},
+  "COY":{vb:"0 0 100 62.13",d:"M44.7,21.8L47.5,21.8L47.5,16.3L44.7,16.3Z M0.0,43.7L0.6,47.7L3.3,53.2L5.4,54.9L7.3,53.8L15.7,38.8L16.9,25.2L17.5,31.2L17.1,37.9L11.7,48.2L10.7,51.7L10.5,58.6L11.8,61.3L13.6,61.6L18.8,60.6L24.7,62.1L27.9,61.1L27.9,59.5L24.9,57.7L23.9,56.1L23.5,52.7L24.0,48.8L26.2,44.2L31.8,37.9L33.5,33.3L35.4,32.5L44.9,34.2L53.5,33.9L56.2,35.0L58.7,37.7L60.0,46.5L60.8,60.3L62.4,61.2L68.3,61.1L73.3,61.8L74.9,60.1L73.4,58.5L71.0,57.1L70.2,55.0L70.1,46.4L71.4,36.5L74.8,33.2L86.8,27.9L97.6,17.9L98.5,15.8L97.3,12.0L98.9,8.9L100.0,4.3L99.8,2.4L98.8,1.5L91.6,5.1L88.9,5.6L85.5,4.4L79.6,0.0L77.5,2.3L77.5,6.3L76.9,7.0L59.2,10.9L53.9,11.0L39.4,9.5L32.3,9.4L19.9,10.7L12.7,12.7L7.9,15.9L4.7,21.1Z"},
+  "DI16":{vb:"0 0 100 100.0",d:"M48.4,16.7L51.6,16.7L51.6,10.4L48.4,10.4Z M0.0,50.0L50.0,100.0L100.0,50.0L50.0,0.0Z"},
+  "HOR":{vb:"0 0 100 73.97",d:"M48.0,24.3L52.2,24.3L52.2,16.0L48.0,16.0Z M0.0,31.1L0.3,29.2L1.9,27.0L9.1,22.8L19.7,19.3L33.0,16.0L34.5,15.0L35.0,12.6L36.0,12.0L37.6,12.4L40.6,14.5L41.7,12.6L40.1,10.2L40.0,7.1L41.1,4.7L43.3,2.7L39.3,2.8L34.4,6.0L33.6,5.3L34.0,3.7L36.9,1.0L39.3,0.1L41.7,0.0L45.8,1.6L48.8,0.9L54.4,1.6L56.9,0.3L60.4,0.0L64.7,2.1L66.1,3.8L66.5,5.4L65.0,5.8L60.3,2.6L56.9,2.7L59.1,4.7L60.2,7.2L60.1,10.2L58.5,12.6L59.5,14.5L62.9,12.1L64.4,12.1L65.2,13.0L65.6,15.1L67.1,16.1L81.6,19.5L91.6,22.9L97.3,26.1L99.9,29.5L99.4,32.7L95.5,35.1L88.3,35.6L80.5,33.4L81.3,36.1L80.1,38.1L76.2,38.8L72.9,37.8L67.6,34.5L64.9,31.7L61.9,27.1L60.0,27.1L59.6,28.6L58.0,30.2L58.1,31.2L65.7,35.3L66.1,39.3L67.7,44.9L65.4,49.9L65.5,53.9L63.2,59.6L61.7,60.4L60.2,64.1L56.5,69.1L51.8,73.5L49.6,74.0L43.7,69.0L40.2,64.3L38.4,60.4L36.9,59.5L34.5,53.6L34.7,50.0L32.4,45.0L34.5,35.0L40.5,32.3L42.0,30.9L40.0,27.1L38.4,26.9L34.6,32.5L30.9,36.0L27.2,38.0L23.8,38.8L21.0,38.5L19.4,37.5L18.9,35.5L19.6,33.4L12.9,35.4L6.7,35.6L2.0,34.0Z"},
+  "MAR7":{vb:"0 0 100 168.44",d:"M37.2,81.6L49.2,81.6L49.2,57.5L37.2,57.5Z M0.0,86.0L1.0,99.8L2.7,105.8L5.0,109.5L8.5,111.2L8.0,122.8L5.7,127.9L5.1,131.7L5.4,136.0L6.6,140.6L10.3,148.0L12.7,150.6L16.2,152.8L13.3,155.1L11.1,157.9L11.0,159.3L13.1,160.3L13.8,161.5L15.9,162.1L17.6,161.7L18.9,162.8L21.1,162.6L24.1,161.3L28.9,157.9L35.0,158.3L30.6,163.3L30.5,165.1L34.2,167.7L37.0,167.4L37.6,168.4L39.2,168.4L42.9,167.5L53.0,160.8L62.5,158.8L66.3,157.5L70.4,159.8L78.9,161.4L89.6,161.2L95.9,160.1L99.6,157.5L100.0,155.9L99.2,153.9L96.8,150.8L93.9,148.3L89.1,145.6L84.1,143.5L80.6,142.9L79.9,142.9L81.5,115.1L80.9,110.1L77.9,98.1L75.4,83.1L73.9,68.6L73.3,47.2L68.1,32.5L66.2,18.9L64.6,14.0L64.8,11.1L64.0,7.9L61.6,5.3L58.4,4.2L54.0,5.2L50.9,3.6L42.4,1.1L30.2,0.0L25.8,0.2L20.9,1.3L17.1,3.2L15.9,4.5L14.7,7.7L15.3,9.6L15.1,14.0L15.8,15.4L17.4,16.5L18.0,19.4L19.9,23.0L23.4,27.4L18.1,41.5L8.9,59.8L2.0,76.2Z"},
+  "ML":{vb:"0 0 100 47.62",d:"M19.5,10.8L20.9,10.8L20.9,8.0L19.5,8.0Z M44.5,8.4L45.9,8.4L45.9,5.6L44.5,5.6Z M69.5,10.8L70.9,10.8L70.9,8.0L69.5,8.0Z M0.0,5.8L1.1,9.5L1.3,13.2L3.4,19.5L6.1,21.7L8.6,21.1L10.4,19.1L12.0,19.1L13.4,20.0L14.9,22.6L16.8,30.2L16.3,34.9L14.4,39.2L11.6,42.7L8.0,43.9L6.8,44.9L6.6,46.1L7.7,47.1L12.2,47.6L15.2,46.1L20.7,39.7L25.2,31.1L28.3,29.7L29.7,29.8L31.6,30.9L36.5,39.7L36.5,42.3L34.2,44.6L34.1,46.2L35.8,47.3L39.0,46.7L40.5,45.3L41.4,43.1L40.1,32.3L40.7,28.9L42.1,27.8L49.2,26.0L55.6,22.7L65.1,27.8L67.1,29.7L72.4,37.7L72.7,41.5L71.6,43.6L68.8,45.7L68.8,47.3L75.4,47.3L76.5,46.2L78.7,35.8L76.1,28.4L76.4,26.7L77.4,27.3L81.3,35.0L86.3,39.1L89.8,40.2L94.6,40.2L98.3,39.1L100.0,36.9L99.4,35.8L98.4,35.6L94.4,36.7L90.7,36.7L87.8,35.6L84.8,32.9L82.6,27.9L78.5,8.5L75.9,4.6L72.1,1.7L66.7,0.1L60.4,0.0L32.2,4.8L23.8,3.8L16.4,5.6L12.1,4.4L9.9,5.9L7.7,6.5L4.4,6.4L1.4,4.6L0.3,4.8Z"},
+  "P16":{vb:"0 0 100 62.05",d:"M53.0,16.2L56.1,16.2L56.1,10.0L53.0,10.0Z M0.0,30.5L1.8,34.6L3.0,35.8L6.2,35.4L12.5,36.8L20.1,35.8L26.9,37.1L31.0,40.2L30.9,49.8L29.3,54.9L26.1,60.0L26.2,61.1L27.3,61.5L31.8,61.5L34.1,60.8L34.5,58.9L35.6,57.6L36.6,52.1L40.6,45.1L42.5,54.9L40.0,61.2L41.6,62.0L46.7,61.9L48.7,61.1L49.0,59.2L50.0,58.0L49.0,50.6L51.0,42.0L61.4,43.3L71.9,41.4L75.6,48.0L76.1,49.8L74.3,54.9L71.6,58.6L70.8,60.8L73.1,61.6L79.1,61.2L81.0,57.9L82.3,53.0L84.7,47.6L84.1,43.4L84.2,42.3L90.4,48.3L91.9,50.9L92.3,55.9L90.3,59.7L90.2,61.5L95.2,62.0L98.6,61.1L98.8,59.1L100.0,57.3L98.8,50.7L98.8,45.2L96.1,40.5L95.5,38.2L97.1,31.5L97.4,27.2L98.7,27.4L99.4,25.7L99.1,23.0L97.6,20.6L91.0,15.2L85.3,12.3L79.5,10.6L68.4,8.6L60.1,3.8L56.4,3.0L50.6,3.0L48.0,0.9L45.6,0.1L41.5,0.2L37.1,1.5L26.9,8.5L22.3,4.5L20.9,5.5L20.4,9.2L17.7,7.2L16.3,7.0L15.7,8.4L16.3,14.9L13.4,20.0L3.5,28.5L0.6,29.3Z"},
+  "P18":{vb:"0 0 100 62.05",d:"M53.2,15.3L55.9,15.3L55.9,9.8L53.2,9.8Z M0.0,30.5L1.8,34.6L3.0,35.8L6.2,35.4L12.5,36.8L20.1,35.8L26.9,37.1L31.0,40.2L30.9,49.8L29.3,54.9L26.1,60.0L26.2,61.1L27.3,61.5L31.8,61.5L34.1,60.8L34.5,58.9L35.6,57.6L36.6,52.1L40.6,45.1L42.5,54.9L40.0,61.2L41.6,62.0L46.7,61.9L48.7,61.1L49.0,59.2L50.0,58.0L49.0,50.6L51.0,42.0L61.4,43.3L71.9,41.4L75.6,48.0L76.1,49.8L74.3,54.9L71.6,58.6L70.8,60.8L73.1,61.6L79.1,61.2L81.0,57.9L82.3,53.0L84.7,47.6L84.1,43.4L84.2,42.3L90.4,48.3L91.9,50.9L92.3,55.9L90.3,59.7L90.2,61.5L95.2,62.0L98.6,61.1L98.8,59.1L100.0,57.3L98.8,50.7L98.8,45.2L96.1,40.5L95.5,38.2L97.1,31.5L97.4,27.2L98.7,27.4L99.4,25.7L99.1,23.0L97.6,20.6L91.0,15.2L85.3,12.3L79.5,10.6L68.4,8.6L60.1,3.8L56.4,3.0L50.6,3.0L48.0,0.9L45.6,0.1L41.5,0.2L37.1,1.5L26.9,8.5L22.3,4.5L20.9,5.5L20.4,9.2L17.7,7.2L16.3,7.0L15.7,8.4L16.3,14.9L13.4,20.0L3.5,28.5L0.6,29.3Z"},
+  "POR":{vb:"0 0 100 83.93",d:"M48.8,27.4L52.6,27.4L52.6,19.7L48.8,19.7Z M0.0,40.6L1.2,41.9L6.8,40.4L3.6,44.0L2.8,45.8L3.6,46.8L6.7,46.1L7.1,46.9L1.7,51.2L0.1,53.3L1.1,54.5L5.2,53.1L3.5,57.1L4.7,57.9L7.6,57.5L3.4,62.5L2.9,64.6L4.1,65.0L7.0,63.7L6.5,68.2L7.6,68.7L10.4,67.2L10.1,71.7L11.5,72.2L14.0,70.4L15.0,74.6L16.1,74.4L18.6,72.2L20.1,72.6L28.8,83.9L46.1,83.5L46.4,81.5L45.0,80.0L37.6,78.6L38.7,76.0L40.6,75.0L50.8,74.3L54.6,73.1L55.8,71.9L56.9,72.7L61.4,79.5L65.5,83.3L79.2,83.7L79.7,82.1L78.5,80.3L73.0,78.6L72.3,77.9L70.6,72.5L71.0,69.7L78.6,75.1L90.1,78.9L93.6,79.0L96.5,78.1L98.6,76.5L99.8,74.0L99.6,63.0L97.2,52.7L99.2,43.4L97.8,42.7L95.8,44.9L95.0,45.1L96.0,35.7L95.3,34.1L93.9,34.3L92.0,37.9L91.1,38.0L90.9,26.1L89.9,25.5L89.0,25.8L86.5,31.3L84.9,21.6L83.3,16.9L82.4,16.6L81.6,17.3L80.4,24.1L75.4,14.0L71.6,8.4L70.6,7.7L69.4,9.0L70.9,15.1L70.8,17.2L63.8,7.4L58.1,1.4L56.9,1.7L56.5,2.6L60.4,11.2L60.6,13.1L51.1,4.4L45.2,0.1L44.1,0.3L43.7,1.6L49.4,9.8L49.7,10.8L49.3,11.2L38.1,3.9L31.5,0.7L30.5,1.5L30.6,2.3L38.5,11.0L38.7,12.1L25.2,6.8L20.5,5.5L18.6,5.6L18.6,7.3L27.5,13.3L28.8,15.0L17.5,14.0L10.4,14.4L10.2,15.5L10.8,16.2L18.2,18.5L13.8,19.6L12.5,20.7L13.1,21.9L16.7,22.6L17.2,23.3L7.9,25.3L3.6,27.3L3.3,28.0L4.1,28.9L10.2,28.8L6.4,31.6L6.1,32.4L6.6,33.3L11.1,33.1L11.8,33.7L3.4,37.8Z"},
+  "RAB":{vb:"0 0 100 100.44",d:"M50.3,63.4L54.5,63.4L54.5,55.1L50.3,55.1Z M0.0,87.8L1.7,91.1L6.7,95.1L9.8,96.2L15.9,96.4L21.5,98.4L25.4,99.1L48.6,100.3L50.7,99.1L51.5,97.9L49.2,94.1L49.4,93.3L55.6,91.5L61.3,92.7L68.6,97.4L71.7,98.5L79.5,99.0L84.0,97.8L85.2,96.1L84.7,94.2L82.5,92.1L76.2,88.5L75.7,85.5L77.2,83.6L81.5,82.0L83.5,78.9L84.5,72.2L86.3,66.7L86.2,63.0L84.5,59.7L84.8,57.8L85.9,57.1L91.4,56.2L95.6,54.2L98.8,50.6L100.0,47.7L99.3,44.8L96.1,41.1L94.3,37.1L90.6,31.7L87.1,28.8L82.5,27.5L80.7,25.9L79.3,15.3L76.1,6.7L73.7,2.8L71.2,1.6L68.4,2.2L67.4,3.5L67.0,6.9L66.3,7.6L60.1,0.9L57.8,0.0L55.7,0.6L54.6,1.7L53.9,5.1L53.6,16.2L55.0,19.8L61.1,28.2L60.4,41.5L52.5,46.1L40.8,42.0L34.3,41.8L28.3,43.6L20.8,48.2L13.0,55.1L9.1,60.5L7.6,65.1L6.8,78.2L6.3,78.7L3.8,78.2L2.3,78.7Z"},
+  "RAC7p5":{vb:"0 0 100 53.86",d:"M46.1,25.7L52.8,25.7L52.8,12.3L46.1,12.3Z M0.0,21.2L0.5,22.3L3.0,23.1L11.1,23.8L14.8,24.8L20.4,27.7L22.0,29.3L28.4,48.4L27.1,51.4L22.6,52.3L22.1,52.9L22.6,53.7L34.7,53.9L38.7,47.7L40.7,40.2L41.7,38.9L43.3,38.4L51.2,38.7L53.5,39.4L55.1,40.7L59.0,48.1L57.1,51.3L52.4,52.3L52.5,53.4L53.3,53.7L67.7,53.9L69.6,52.4L72.6,48.1L73.2,45.8L72.8,42.5L72.5,37.7L73.1,36.3L76.2,33.9L79.4,40.5L83.9,45.2L89.6,48.3L95.7,49.3L98.8,48.7L100.0,47.0L99.0,45.0L92.2,42.1L89.9,40.0L88.2,36.4L83.7,20.1L80.2,13.2L75.1,7.4L68.7,3.1L61.3,0.6L53.5,0.0L49.1,0.6L32.4,6.3L24.9,7.8L17.9,5.0L14.2,1.3L13.0,1.5L12.0,3.6L8.6,1.9L8.4,7.8L5.8,11.8L3.3,17.6Z"},
+  "RAM":{vb:"0 0 100 81.8",d:"M25.4,33.0L27.1,33.0L27.1,29.7L25.4,29.7Z M48.7,33.0L50.4,33.0L50.4,29.7L48.7,29.7Z M72.1,33.0L73.7,33.0L73.7,29.7L72.1,29.7Z M0.0,42.5L1.2,51.3L4.2,61.2L4.0,70.5L4.9,73.7L5.0,81.8L12.0,81.8L12.3,74.0L19.1,65.0L24.8,59.9L35.1,66.1L37.0,64.1L47.7,63.4L54.6,61.8L57.2,62.4L58.1,68.2L58.4,81.4L66.2,81.4L66.3,62.5L73.1,54.2L78.6,42.9L81.3,41.0L83.8,40.8L86.4,42.2L92.2,47.2L97.9,47.9L99.2,47.5L99.8,46.5L99.8,39.7L98.9,35.9L96.4,31.5L96.3,26.8L93.5,22.3L93.2,9.9L90.9,5.9L87.7,2.8L84.0,0.7L80.2,0.0L75.2,0.3L71.3,1.7L66.9,4.7L62.7,8.9L60.7,11.8L59.8,14.4L59.9,17.0L61.5,22.2L60.2,24.4L55.0,25.7L46.7,26.1L40.6,25.9L27.4,23.3L23.2,23.4L18.8,24.3L10.1,27.9L4.3,32.1L0.4,37.5Z M71.4,18.4L72.1,15.6L74.0,14.1L78.3,14.0L79.4,14.6L79.6,15.6L73.4,19.8L71.9,19.7Z"},
+  "RAV":{vb:"0 0 100 133.17",d:"M44.9,49.3L51.6,49.3L51.6,36.0L44.9,36.0Z M0.0,129.8L0.4,131.6L1.3,132.2L3.4,132.0L7.5,129.2L11.3,131.9L13.9,132.9L17.2,133.1L20.5,132.3L24.4,129.8L29.4,124.5L34.9,117.4L42.1,106.3L45.9,102.4L50.9,99.7L55.6,98.1L57.8,99.0L60.5,102.5L63.4,102.9L64.9,102.4L69.0,91.9L80.3,73.9L86.5,51.6L87.0,46.8L86.8,41.3L85.4,36.1L82.8,30.0L82.7,23.9L84.0,22.1L86.7,20.0L97.0,15.7L98.9,14.5L100.0,12.6L96.8,10.2L93.6,8.7L90.1,8.4L81.4,3.1L76.0,0.9L71.5,0.0L66.7,0.5L59.9,3.5L47.1,17.2L42.6,23.6L35.1,27.4L31.9,29.9L27.1,37.1L22.1,48.4L12.3,90.7L8.2,102.5L1.7,116.4L2.5,121.0Z"},
+  "SQ12":{vb:"0 0 100 100.0",d:"M47.9,16.7L52.1,16.7L52.1,8.3L47.9,8.3Z M0.0,100.0L100.0,100.0L100.0,0.0L0.0,0.0Z"},
+  "SQU6p5":{vb:"0 0 100 136.98",d:"M61.7,66.1L72.3,66.1L72.3,45.0L61.7,45.0Z M0.0,65.8L0.4,66.9L5.8,70.3L10.2,71.6L15.2,71.8L16.5,72.6L18.5,75.8L20.5,82.4L20.7,85.8L20.0,88.6L17.5,91.8L13.8,93.6L12.8,94.8L12.5,96.4L13.0,98.2L14.5,100.0L16.4,100.6L18.0,99.9L19.3,96.9L21.8,96.7L22.8,97.2L22.0,103.8L23.4,110.2L25.6,116.2L28.8,120.0L28.9,121.0L28.3,121.7L25.4,122.4L24.6,123.4L21.8,129.7L22.8,130.5L26.4,130.1L29.9,128.5L33.6,128.7L50.6,137.0L55.3,134.7L70.7,136.3L73.7,135.8L78.6,132.9L85.3,126.7L86.0,124.8L90.3,119.4L90.1,118.8L94.6,112.0L97.9,102.8L100.0,93.4L100.0,86.4L95.9,64.9L91.8,57.1L84.6,47.3L81.7,39.9L76.4,31.4L74.2,25.0L74.4,23.0L75.4,21.8L81.1,20.1L91.4,19.2L93.9,18.3L94.8,16.9L98.1,14.9L99.7,11.2L98.9,7.0L95.9,3.1L91.4,0.8L80.1,0.0L69.4,2.2L57.4,6.4L53.1,9.0L50.1,12.1L43.2,24.2L41.1,30.5L40.2,36.8L40.4,41.6L42.0,46.6L44.7,51.7L50.2,58.9L50.1,60.2L48.9,60.5L35.5,53.0L33.7,50.7L33.1,47.1L33.1,31.5L29.4,20.1L28.3,19.1L27.2,19.4L24.1,25.0L23.0,25.7L18.2,22.4L16.8,23.1L16.1,27.0L15.5,43.5L14.8,46.6L13.3,48.6L5.9,54.1L2.1,60.3Z"},
+  "WLF":{vb:"0 0 100 126.78",d:"M39.2,60.9L42.7,60.9L42.7,53.7L39.2,53.7Z M0.0,12.8L0.8,15.7L5.1,22.4L6.5,27.9L6.0,32.4L2.6,42.6L2.7,45.2L5.0,43.7L3.4,50.1L3.6,55.5L5.6,61.2L6.8,59.4L6.7,65.0L7.4,68.5L9.1,72.2L12.3,76.8L14.3,92.6L13.9,103.0L12.4,113.3L11.3,115.1L7.7,116.1L5.6,117.7L4.4,120.6L4.7,123.0L6.9,124.6L13.8,124.7L16.7,124.3L18.6,122.9L21.6,114.1L25.7,92.8L26.4,101.2L25.4,115.2L24.8,116.5L22.1,117.9L20.5,119.9L19.9,122.8L20.8,124.7L23.0,125.5L30.0,125.6L32.2,124.9L33.5,123.5L37.9,94.3L40.8,97.1L41.0,101.1L42.0,104.6L44.2,108.9L48.6,115.0L47.6,115.0L42.6,116.2L38.9,119.0L37.9,120.9L37.6,123.0L38.2,124.5L39.7,125.3L55.4,125.3L71.9,126.7L84.2,126.5L91.5,124.9L96.4,121.8L98.2,118.8L98.6,115.5L99.7,116.8L99.9,116.2L99.9,113.6L99.0,110.6L97.0,107.4L94.2,104.8L85.1,100.0L83.5,92.6L81.6,87.8L78.1,83.0L73.0,78.1L68.0,68.4L64.0,63.9L53.6,55.7L49.9,51.8L48.2,45.6L42.6,39.6L40.4,36.2L39.5,33.4L41.4,33.8L40.8,31.6L34.5,23.7L37.4,15.3L37.4,13.3L35.9,12.9L27.9,15.0L23.6,10.4L16.1,8.0L9.2,0.8L7.2,0.0L4.6,1.3L2.8,5.4L3.2,9.0L0.9,9.9Z"},
+  "TR400":{vb:"0 0 100 76.04",d:"M0.0,76.0L100.0,76.0L100.0,26.0L58.7,26.0L58.7,0.0L41.3,0.0L41.3,26.0L0.0,26.0Z M47.8,17.4L47.8,8.7L52.2,8.7L52.2,17.4Z"},
+  "TR600":{vb:"0 0 100 67.36",d:"M0.0,67.4L100.0,67.4L100.0,17.4L55.8,17.4L55.8,0.0L44.2,0.0L44.2,17.4L0.0,17.4Z M48.6,11.6L48.6,5.8L51.4,5.8L51.4,11.6Z"},
+  "TR800":{vb:"0 0 100 63.02",d:"M0.0,63.0L100.0,63.0L100.0,13.0L54.3,13.0L54.3,0.0L45.7,0.0L45.7,13.0L0.0,13.0Z M48.9,8.7L48.9,4.3L51.1,4.3L51.1,8.7Z"},
+  "EX_BOBCAT":{vb:"0 0 100 63.3",d:"M5.4,0.2L4.9,4.4L4.1,6.3L1.2,9.1L0.7,13.8L0.1,15.9L2.1,18.7L5.2,20.1L7.5,21.9L10.1,19.9L13.7,24.2L15.5,31.5L18.0,41.6L16.8,45.8L11.7,55.0L9.4,56.9L4.0,58.9L3.7,60.8L5.8,62.7L11.0,63.3L16.6,62.3L21.3,58.4L28.7,48.2L29.9,47.9L32.1,56.7L27.4,59.2L26.8,60.9L30.7,62.7L37.2,62.1L39.5,58.0L40.1,54.6L40.3,42.4L42.0,40.9L47.2,40.8L59.0,40.3L63.4,41.3L68.2,49.9L68.0,54.0L65.3,56.3L59.4,57.9L59.0,60.8L62.4,61.8L68.9,61.2L76.1,55.8L80.6,49.8L80.1,46.6L87.7,49.3L91.8,52.4L92.1,55.2L88.4,59.6L89.1,61.9L96.3,62.4L99.4,61.1L100.0,56.6L99.2,46.3L92.3,40.3L90.0,35.9L90.5,27.8L88.4,19.7L90.6,14.6L88.9,12.1L85.8,12.0L80.1,13.8L67.1,13.1L42.5,14.0L27.9,11.5L23.9,9.5L18.4,4.9L16.7,0.9L14.8,0.7L11.4,3.8L5.8,0.0Z"},
+  "EX_WALKBEAR":{vb:"0 0 100 60.69",d:"M52.7,0.1L43.3,2.3L30.6,1.4L22.7,2.3L14.5,5.2L8.9,9.9L3.7,18.4L1.8,23.8L4.1,37.7L5.2,44.1L3.4,47.9L0.0,52.7L2.5,58.9L6.3,60.7L12.8,60.4L13.7,59.0L11.9,56.0L16.0,54.4L17.2,58.6L21.5,60.1L31.7,59.9L34.5,57.6L33.0,55.7L28.9,53.1L32.7,46.5L33.9,41.9L41.6,39.9L43.0,43.2L45.0,51.2L47.7,59.0L50.1,60.5L63.1,60.3L70.6,58.9L71.3,57.4L65.5,52.3L66.4,41.4L69.5,36.0L71.3,31.8L74.3,30.6L80.4,30.2L83.1,28.5L88.6,28.9L91.4,26.6L96.8,25.1L98.6,22.2L99.9,17.7L93.8,14.1L91.8,10.8L86.3,7.9L84.1,4.2L81.9,3.7L79.2,4.9L71.8,4.1L64.6,3.0L58.4,0.3Z"},
+  "EX_STANDBEAR":{vb:"0 0 100 239.76",d:"M49.4,0.0L68.7,2.4L77.1,10.8L85.5,14.5L85.5,16.9L79.5,22.9L79.5,26.5L74.7,30.1L72.3,28.9L68.7,30.1L66.3,33.7L73.5,56.6L73.5,66.3L75.9,74.7L79.5,81.9L94.0,98.8L95.2,116.9L100.0,126.5L97.6,134.9L95.2,136.1L91.6,134.9L85.5,122.9L84.3,113.3L75.9,107.2L73.5,108.4L74.7,113.3L73.5,136.1L68.7,149.4L62.7,156.6L62.7,161.4L66.3,167.5L66.3,192.8L61.4,213.3L57.8,220.5L60.2,224.1L65.1,224.1L69.9,227.7L71.1,233.7L66.3,236.1L49.4,233.7L42.2,228.9L39.8,222.9L41.0,219.3L41.0,198.8L39.8,197.6L37.3,198.8L31.3,213.3L22.9,222.9L24.1,226.5L31.3,227.7L33.7,230.1L34.9,237.3L30.1,237.3L27.7,239.8L24.1,237.3L15.7,237.3L12.0,236.1L6.0,230.1L3.6,222.9L9.6,213.3L10.8,195.2L2.4,174.7L0.0,161.4L1.2,137.3L3.6,125.3L14.5,100.0L12.0,85.5L16.9,56.6L20.5,48.2L28.9,38.6L30.1,26.5L36.1,14.5L36.1,4.8L43.4,3.6Z"},
+  "EX_DOE":{vb:"0 0 100 71.86",d:"M35.6,0.2L26.7,2.4L19.6,2.0L9.1,2.1L1.9,0.5L0.0,1.2L3.3,5.0L7.5,6.6L9.9,10.5L7.2,15.1L9.0,17.4L12.6,17.8L13.1,24.7L20.2,35.8L22.3,41.9L27.6,46.0L33.4,59.5L35.0,71.5L39.6,71.7L43.2,69.6L42.3,65.1L46.9,47.9L50.5,46.7L59.5,47.7L64.4,54.4L73.2,60.5L74.4,63.9L70.9,71.0L76.7,70.5L83.6,60.9L79.5,53.0L81.5,49.2L84.6,51.4L91.5,63.2L94.0,70.6L97.7,71.7L99.9,65.3L99.5,59.8L96.8,55.3L99.5,34.3L96.9,28.7L91.3,24.6L82.9,22.0L65.0,23.2L51.8,22.4L43.0,20.0L32.8,19.6L26.8,12.3L30.0,7.6L36.2,4.3L38.3,0.8Z"},
+  "EX_PDOG":{vb:"0 0 100 204.01",d:"M29.1,0.2L19.9,2.3L12.1,6.9L3.8,15.3L0.1,22.1L1.0,27.8L6.8,35.8L13.1,43.3L11.4,51.3L11.1,68.1L5.5,81.9L1.5,92.0L0.1,99.9L1.5,105.9L6.8,109.6L15.1,111.9L14.9,124.2L18.3,140.4L20.6,156.4L24.6,175.3L22.0,182.2L8.5,194.2L5.5,199.8L11.0,202.0L47.6,204.0L74.0,199.9L99.6,199.4L97.3,184.9L99.4,166.9L96.8,137.1L92.5,115.1L86.4,98.2L77.3,80.5L75.5,63.1L71.5,50.9L70.6,41.6L65.1,31.6L61.8,16.4L55.1,6.4L47.7,1.9L34.9,0.0Z"},
+  "EX_TURKEY":{vb:"0 0 100 82.69",d:"M25.0,0.1L16.1,2.5L6.8,8.7L4.0,16.2L1.9,23.1L0.0,29.5L1.5,34.1L5.7,36.6L8.4,43.4L14.6,50.5L18.2,54.5L25.5,52.4L32.3,53.0L33.7,57.2L35.1,61.7L34.1,66.2L37.7,67.6L37.9,73.8L40.6,74.8L40.2,77.8L45.5,79.6L49.9,82.7L53.8,80.5L58.7,72.0L64.4,68.8L72.4,75.1L78.0,76.1L82.3,73.8L82.2,68.5L87.0,61.8L96.5,52.7L100.0,45.6L99.0,40.0L91.0,28.8L89.5,24.6L91.7,17.8L90.0,12.1L85.9,6.2L80.8,5.3L76.9,7.6L75.3,11.8L77.0,17.2L74.7,19.7L70.8,17.7L68.9,14.4L60.3,12.0L48.8,13.3L44.2,8.6L39.0,5.0L34.0,1.2Z M88.8,15.6L89.1,18.6L88.0,22.0L87.2,17.5L87.8,14.9Z"},
+  "EX_DIAMOND":{vb:"0 0 100 100",d:"M50,0L100,50L50,100L0,50Z"},
+  "REV4_CIRC":{vb:"0 0 100 100",d:"M50,0A50,50 0 1,0 50,100A50,50 0 1,0 50,0Z M46,16L54,16L54,8L46,8Z"}
+};
+
+// ============================================================
+// 2. TARGET BANK (72 Non-Circle Targets)
+// ============================================================
+const TARGET_BANK = [
+  { id:"T001", label:"T001 | Coyote (S) #1",        name:"Coyote (S)",       type:"Coyote",        status:"Existing", shape:"COY",          w:13.0,  h:8.1,   eqD:8.1,  est:true,  slots:1, band:"250–375" },
+  { id:"T002", label:"T002 | Coyote (M) #1",        name:"Coyote (M)",       type:"Coyote",        status:"Existing", shape:"COY",          w:17.0,  h:10.6,  eqD:10.7, est:true,  slots:1, band:"350–525" },
+  { id:"T003", label:"T003 | Coyote (M) #2",        name:"Coyote (M)",       type:"Coyote",        status:"Existing", shape:"COY",          w:17.0,  h:10.6,  eqD:10.7, est:true,  slots:1, band:"350–525" },
+  { id:"T004", label:"T004 | Coyote (M) #3",        name:"Coyote (M)",       type:"Coyote",        status:"Existing", shape:"COY",          w:17.0,  h:10.6,  eqD:10.7, est:true,  slots:1, band:"350–525" },
+  { id:"T005", label:"T005 | Coyote (M) #4",        name:"Coyote (M)",       type:"Coyote",        status:"Existing", shape:"COY",          w:17.0,  h:10.6,  eqD:10.7, est:true,  slots:1, band:"350–525" },
+  { id:"T006", label:"T006 | Prairie Dog (S) #1",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T007", label:"T007 | Prairie Dog (S) #2",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T008", label:"T008 | Prairie Dog (S) #3",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T009", label:"T009 | Prairie Dog (S) #4",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T010", label:"T010 | Prairie Dog (S) #5",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T011", label:"T011 | Prairie Dog (S) #6",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T012", label:"T012 | Prairie Dog (S) #7",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T013", label:"T013 | Prairie Dog (S) #8",   name:"Prairie Dog",      type:"Prairie Dog",   status:"Existing", shape:"EX_PDOG",      w:5.5,   h:11.2,  eqD:7.0,  est:true,  slots:1, band:"200–325" },
+  { id:"T014", label:"T014 | Rabbit (S) #1",        name:"Rabbit (S)",       type:"Rabbit",        status:"Existing", shape:"RAB",          w:9.5,   h:9.5,   eqD:7.8,  est:true,  slots:1, band:"225–350" },
+  { id:"T015", label:"T015 | Rabbit (S) #2",        name:"Rabbit (S)",       type:"Rabbit",        status:"Existing", shape:"RAB",          w:9.5,   h:9.5,   eqD:7.8,  est:true,  slots:1, band:"225–350" },
+  { id:"T016", label:"T016 | Turkey (S) #1",        name:"Turkey (S)",       type:"Turkey",        status:"Existing", shape:"EX_TURKEY",    w:11.0,  h:9.1,   eqD:8.4,  est:true,  slots:1, band:"250–380" },
+  { id:"T017", label:"T017 | Turkey (S) #2",        name:"Turkey (S)",       type:"Turkey",        status:"Existing", shape:"EX_TURKEY",    w:11.0,  h:9.1,   eqD:8.4,  est:true,  slots:1, band:"250–380" },
+  { id:"T018", label:"T018 | Walking Bear (S) #1",  name:"Walking Bear (S)", type:"Walking Bear",  status:"Existing", shape:"EX_WALKBEAR",  w:13.0,  h:7.9,   eqD:9.0,  est:true,  slots:1, band:"275–420" },
+  { id:"T019", label:"T019 | Walking Bear (M) #1",  name:"Walking Bear (M)", type:"Walking Bear",  status:"Existing", shape:"EX_WALKBEAR",  w:18.0,  h:10.9,  eqD:12.5, est:true,  slots:1, band:"400–575" },
+  { id:"T020", label:"T020 | Walking Bear (M) #2",  name:"Walking Bear (M)", type:"Walking Bear",  status:"Existing", shape:"EX_WALKBEAR",  w:18.0,  h:10.9,  eqD:12.5, est:true,  slots:1, band:"400–575" },
+  { id:"T021", label:"T021 | Deer (M) #1",          name:"Deer (M)",         type:"Deer",          status:"Existing", shape:"EX_DOE",       w:18.0,  h:12.9,  eqD:12.1, est:true,  slots:1, band:"400–550" },
+  { id:"T022", label:"T022 | Deer (L) #1",          name:"Deer (L)",         type:"Deer",          status:"Existing", shape:"EX_DOE",       w:24.0,  h:17.2,  eqD:16.2, est:true,  slots:1, band:"525–725" },
+  { id:"T023", label:"T023 | Deer (L) #2",          name:"Deer (L)",         type:"Deer",          status:"Existing", shape:"EX_DOE",       w:24.0,  h:17.2,  eqD:16.2, est:true,  slots:1, band:"525–725" },
+  { id:"T024", label:"T024 | Bobcat (M) #1",        name:"Bobcat (M)",       type:"Bobcat",        status:"Existing", shape:"EX_BOBCAT",    w:16.0,  h:10.1,  eqD:10.6, est:true,  slots:1, band:"350–500" },
+  { id:"T025", label:"T025 | Bobcat (L) #1",        name:"Bobcat (L)",       type:"Bobcat",        status:"Existing", shape:"EX_BOBCAT",    w:22.0,  h:13.9,  eqD:14.5, est:true,  slots:1, band:"450–650" },
+  { id:"T026", label:"T026 | Bobcat (L) #2",        name:"Bobcat (L)",       type:"Bobcat",        status:"Existing", shape:"EX_BOBCAT",    w:22.0,  h:13.9,  eqD:14.5, est:true,  slots:1, band:"450–650" },
+  { id:"T027", label:"T027 | Standing Bear (L) #1", name:"Standing Bear",    type:"Standing Bear", status:"Existing", shape:"EX_STANDBEAR", w:11.0,  h:26.4,  eqD:8.5,  est:true,  slots:1, band:"300–415" },
+  { id:"T028", label:"T028 | Standing Bear (L) #2", name:"Standing Bear",    type:"Standing Bear", status:"Existing", shape:"EX_STANDBEAR", w:11.0,  h:26.4,  eqD:8.5,  est:true,  slots:1, band:"300–415" },
+  { id:"T029", label:"T029 | Diamonds (M) #1",      name:"Diamond (M)",      type:"Diamond",       status:"Existing", shape:"EX_DIAMOND",   w:11.0,  h:11.0,  eqD:8.8,  est:true,  slots:1, band:"250–380" },
+  { id:"T030", label:"T030 | Diamonds (M) #2",      name:"Diamond (M)",      type:"Diamond",       status:"Existing", shape:"EX_DIAMOND",   w:11.0,  h:11.0,  eqD:8.8,  est:true,  slots:1, band:"250–380" },
+
+  { id:"T031", label:"T031 | Flock Camera 16in #1",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"275–360" },
+  { id:"T032", label:"T032 | Flock Camera 16in #2",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"275–360" },
+  { id:"T033", label:"T033 | Bison 16in #1",              name:"Bison 16\"",        type:"Bison",         status:"New", shape:"B16",   w:16.0,  h:11.30, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T034", label:"T034 | Bison 16in #2",              name:"Bison 16\"",        type:"Bison",         status:"New", shape:"B16",   w:16.0,  h:11.30, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T035", label:"T035 | Bison 24in #1",              name:"Bison 24\"",        type:"Bison",         status:"New", shape:"B24",   w:24.0,  h:16.95, eqD:18.3, est:false, slots:3, band:"600–850" },
+  { id:"T036", label:"T036 | Boar 16in #1",               name:"Boar 16\"",         type:"Wild Boar",     status:"New", shape:"P16",   w:16.0,  h:9.93,  eqD:10.8, est:false, slots:1, band:"325–500" },
+  { id:"T037", label:"T037 | Boar 16in #2",               name:"Boar 16\"",         type:"Wild Boar",     status:"New", shape:"P16",   w:16.0,  h:9.93,  eqD:10.8, est:false, slots:1, band:"325–500" },
+  { id:"T038", label:"T038 | Boar 18in #1",               name:"Boar 18\"",         type:"Wild Boar",     status:"New", shape:"P18",   w:18.0,  h:11.17, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T039", label:"T039 | Boar 18in #2",               name:"Boar 18\"",         type:"Wild Boar",     status:"New", shape:"P18",   w:18.0,  h:11.17, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T040", label:"T040 | Boar 18in #3",               name:"Boar 18\"",         type:"Wild Boar",     status:"New", shape:"P18",   w:18.0,  h:11.17, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T101", label:"T101 | Boar 18in #4",               name:"Boar 18\"",         type:"Wild Boar",     status:"New", shape:"P18",   w:18.0,  h:11.17, eqD:12.2, est:false, slots:1, band:"400–575" },
+  { id:"T041", label:"T041 | Howling Wolf 14in #1",       name:"Howling Wolf",      type:"Howling Wolf",  status:"New", shape:"WLF",   w:14.0,  h:17.75, eqD:12.7, est:false, slots:1, band:"425–600" },
+  { id:"T042", label:"T042 | Howling Wolf 14in #2",       name:"Howling Wolf",      type:"Howling Wolf",  status:"New", shape:"WLF",   w:14.0,  h:17.75, eqD:12.7, est:false, slots:1, band:"425–600" },
+  { id:"T043", label:"T043 | Bighorn Ram 30in #1",        name:"Bighorn Ram 30\"",  type:"Bighorn Ram",   status:"New", shape:"RAM",   w:30.0,  h:24.54, eqD:21.8, est:false, slots:3, band:"775–1025" },
+  { id:"T044", label:"T044 | Bighorn Ram 30in #2",        name:"Bighorn Ram 30\"",  type:"Bighorn Ram",   status:"New", shape:"RAM",   w:30.0,  h:24.54, eqD:21.8, est:false, slots:3, band:"775–1025" },
+  { id:"T045", label:"T045 | Coyote 18in #1",             name:"Coyote 18\"",       type:"Coyote",        status:"New", shape:"COY",   w:18.0,  h:11.18, eqD:11.3, est:false, slots:1, band:"375–550" },
+  { id:"T046", label:"T046 | Coyote 18in #2",             name:"Coyote 18\"",       type:"Coyote",        status:"New", shape:"COY",   w:18.0,  h:11.18, eqD:11.3, est:false, slots:1, band:"325–550" },
+  { id:"T047", label:"T047 | Mountain Lion 36in #1",      name:"Mtn Lion 36\"",     type:"Mountain Lion", status:"New", shape:"ML",    w:36.0,  h:17.14, eqD:19.4, est:false, slots:3, band:"675–900" },
+  { id:"T048", label:"T048 | Mountain Lion 36in #2",      name:"Mtn Lion 36\"",     type:"Mountain Lion", status:"New", shape:"ML",    w:36.0,  h:17.14, eqD:19.4, est:false, slots:3, band:"675–900" },
+  { id:"T049", label:"T049 | Rabbit 12in backup #1",      name:"Rabbit 12\"",       type:"Rabbit",        status:"New", shape:"RAB",   w:12.0,  h:12.05, eqD:9.8,  est:false, slots:1, band:"325–475" },
+  { id:"T050", label:"T050 | Moo Cow 24in #1",            name:"Moo Cow 24\"",      type:"Moo Cow",       status:"New", shape:"COW",   w:24.0,  h:16.87, eqD:17.1, est:false, slots:3, band:"575–800" },
+  { id:"T051", label:"T051 | Bull Cow 24in #1",           name:"Bull Cow 24\"",     type:"Bull Cow",      status:"New", shape:"BULL",  w:24.0,  h:17.49, eqD:17.4, est:false, slots:3, band:"575–800" },
+  { id:"T052", label:"T052 | Porcupine 13in #1",          name:"Porcupine 13\"",    type:"Porcupine",     status:"New", shape:"POR",   w:13.0,  h:10.91, eqD:11.2, est:false, slots:1, band:"300–525" },
+  { id:"T053", label:"T053 | Porcupine 13in #2",          name:"Porcupine 13\"",    type:"Porcupine",     status:"New", shape:"POR",   w:13.0,  h:10.91, eqD:11.2, est:false, slots:1, band:"300–525" },
+  { id:"T054", label:"T054 | Porcupine 13in #3",          name:"Porcupine 13\"",    type:"Porcupine",     status:"New", shape:"POR",   w:13.0,  h:10.91, eqD:11.2, est:false, slots:1, band:"300–525" },
+  { id:"T055", label:"T055 | Porcupine 13in #4",          name:"Porcupine 13\"",    type:"Porcupine",     status:"New", shape:"POR",   w:13.0,  h:10.91, eqD:11.2, est:false, slots:1, band:"300–525" },
+  { id:"T102", label:"T102 | Raven 7.51x10in #1",         name:"Raven 10\"",        type:"Raven",         status:"New", shape:"RAV",   w:7.51,  h:10.0,  eqD:6.8,  est:false, slots:1, band:"220–325" },
+  { id:"T103", label:"T103 | Raven 7.51x10in #2",         name:"Raven 10\"",        type:"Raven",         status:"New", shape:"RAV",   w:7.51,  h:10.0,  eqD:6.8,  est:false, slots:1, band:"220–325" },
+  { id:"T104", label:"T104 | Murder Hornet 12in #1",      name:"Murder Hornet",     type:"Murder Hornet", status:"New", shape:"HOR",   w:12.0,  h:8.88,  eqD:7.3,  est:false, slots:1, band:"Skip", skip:true },
+  { id:"T105", label:"T105 | Murder Hornet 12in #2",      name:"Murder Hornet",     type:"Murder Hornet", status:"New", shape:"HOR",   w:12.0,  h:8.88,  eqD:7.3,  est:false, slots:1, band:"Skip", skip:true },
+  { id:"T106", label:"T106 | Truing Bar 400yd #1",        name:"Truing Bar 400",    type:"Truing Bar",    status:"New", shape:"TR400", w:11.52, h:8.76,  eqD:9.6,  est:false, slots:1, band:"Zero/400", truing:true },
+  { id:"T107", label:"T107 | Truing Bar 600yd #1",        name:"Truing Bar 600",    type:"Truing Bar",    status:"New", shape:"TR600", w:17.28, h:11.64, eqD:14.0, est:false, slots:1, band:"Zero/600", truing:true },
+  { id:"T108", label:"T108 | Truing Bar 800yd #1",        name:"Truing Bar 800",    type:"Truing Bar",    status:"New", shape:"TR800", w:23.04, h:14.52, eqD:18.6, est:false, slots:1, band:"Zero/800", truing:true },
+  { id:"T056", label:"T056 | Square 12in #1",             name:"Square 12\"",       type:"Square",        status:"New", shape:"SQ12",  w:12.0,  h:12.0,  eqD:13.5, est:false, slots:1, band:"400–625" },
+  { id:"T059", label:"T059 | Diamond 16in tip-to-tip #1", name:"Diamond 16\"",      type:"Diamond",       status:"New", shape:"DI16",  w:16.0,  h:16.0,  eqD:12.7, est:false, slots:1, band:"350–575" },
+  { id:"T060", label:"T060 | Diamond 16in tip-to-tip #2", name:"Diamond 16\"",      type:"Diamond",       status:"New", shape:"DI16",  w:16.0,  h:16.0,  eqD:12.7, est:false, slots:1, band:"350–575" },
+
+  { id:"R4-RAC1", label:"R4-RAC1 | Raccoon 7.5in #1",   name:"Raccoon 7.5\"",  type:"Raccoon",  status:"New", rev4:true, shape:"RAC7p5", w:7.50, h:4.04, eqD:4.6, est:false, slots:1, band:"150–190" },
+  { id:"R4-RAC2", label:"R4-RAC2 | Raccoon 7.5in #2",   name:"Raccoon 7.5\"",  type:"Raccoon",  status:"New", rev4:true, shape:"RAC7p5", w:7.50, h:4.04, eqD:4.6, est:false, slots:1, band:"150–190" },
+  { id:"R4-SQU1", label:"R4-SQU1 | Squirrel 6.5in #1",  name:"Squirrel 6.5\"", type:"Squirrel", status:"New", rev4:true, shape:"SQU6p5", w:4.75, h:6.50, eqD:5.0, est:false, slots:1, band:"175–250" },
+  { id:"R4-SQU2", label:"R4-SQU2 | Squirrel 6.5in #2",  name:"Squirrel 6.5\"", type:"Squirrel", status:"New", rev4:true, shape:"SQU6p5", w:4.75, h:6.50, eqD:5.0, est:false, slots:1, band:"175–250" },
+  { id:"R4-MAR1", label:"R4-MAR1 | Marmot 7in #1",      name:"Marmot 7\"",     type:"Marmot",   status:"New", rev4:true, shape:"MAR7",   w:4.16, h:7.00, eqD:4.8, est:false, slots:1, band:"170–240" },
+  { id:"R4-MAR2", label:"R4-MAR2 | Marmot 7in #2",      name:"Marmot 7\"",     type:"Marmot",   status:"New", rev4:true, shape:"MAR7",   w:4.16, h:7.00, eqD:4.8, est:false, slots:1, band:"170–240" },
+
+  // REV4 Circles (from REV4 cut sheet — handy if you want a 4-circle small stage without repeating Prairie Dogs)
+  { id:"R4-C6-1", label:"R4-C6-1 | Circle 6in #1",      name:"Circle 6\"",     type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:6.0, h:6.0, eqD:6.0, est:false, slots:1, band:"200–275" },
+  { id:"R4-C6-2", label:"R4-C6-2 | Circle 6in #2",      name:"Circle 6\"",     type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:6.0, h:6.0, eqD:6.0, est:false, slots:1, band:"200–275" },
+  { id:"R4-C7-1", label:"R4-C7-1 | Circle 7in #1",      name:"Circle 7\"",     type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:7.0, h:7.0, eqD:7.0, est:false, slots:1, band:"230–310" },
+  { id:"R4-C75",  label:"R4-C75 | Circle 7.5in #1",     name:"Circle 7.5\"",   type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:7.5, h:7.5, eqD:7.5, est:false, slots:1, band:"250–330" },
+  { id:"R4-C8-1", label:"R4-C8-1 | Circle 8in #1",      name:"Circle 8\"",     type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:8.0, h:8.0, eqD:8.0, est:false, slots:1, band:"265–395" },
+  { id:"R4-C8-2", label:"R4-C8-2 | Circle 8in #2",      name:"Circle 8\"",     type:"Circle",   status:"New", rev4:true, shape:"REV4_CIRC", w:8.0, h:8.0, eqD:8.0, est:false, slots:1, band:"265–395" },
+];
+const TARGET_BY_ID = Object.fromEntries(TARGET_BANK.map(t => [t.id, t]));
+
+// ============================================================
+// 3. STAGES — CLEAR CONCEPT, WHY IT WORKS, & 1-CLICK ALT IDEAS
+// ============================================================
+const DEFAULT_STAGES = [
+  {
+    uid:"st01", onx:"Stage 1", title:"Ridge Opener", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.13493, lon:-108.33169,
+    scene:"Opening 4-position stage on the NE ridge.",
+    why:"Standing Bear is tall (easy to spot) but narrow across the torso (~7–8\" wide), so keeping it at 385 yd keeps wind fair on Stage 1 — or swap in a wider Walking Bear M / Deer M to open near 500 yd.",
+    slots:[{tid:"T028",dist:385},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Standing Bear (385 yd — wind-safe)", slots:[{tid:"T028",dist:385}] },
+      { label:"Deer M (475 yd — wider torso)", slots:[{tid:"T021",dist:475}] },
+      { label:"Walking Bear M (515 yd — push opener)", slots:[{tid:"T020",dist:515}] }
+    ]
+  },
+  {
+    uid:"st02", onx:"stage 2", title:"Open Sage Porcupines", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.13450, lon:-108.33237,
+    scene:"Gravelly juniper ridge looking out across open sagebrush toward the banded cliffs (1 pos, 4 tar — pin updated to Green on onX).",
+    why:"Swapped off the short 6–8\" circles onto all 4 matching 13\" Porcupines stepping out from 415 to 580 yd (1.8–2.6 MOA) across the open sage basin.",
+    slots:[{tid:"T052",dist:415},{tid:"T053",dist:470},{tid:"T054",dist:525},{tid:"T055",dist:580}],
+    ideas:[
+      { label:"4× Porcupines 13\" (415–580 yd)", slots:[{tid:"T052",dist:415},{tid:"T053",dist:470},{tid:"T054",dist:525},{tid:"T055",dist:580}] },
+      { label:"Closer Porcupines (360–510 yd)", slots:[{tid:"T052",dist:360},{tid:"T053",dist:410},{tid:"T054",dist:460},{tid:"T055",dist:510}] },
+      { label:"4× REV4 Circles 6–8\" (265–395 yd — shorter)", slots:[{tid:"R4-C6-1",dist:265},{tid:"R4-C7-1",dist:315},{tid:"R4-C75",dist:355},{tid:"R4-C8-1",dist:395}] }
+    ]
+  },
+  {
+    uid:"st03", onx:"stage 3", title:"Dead Juniper Tree", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.13424, lon:-108.33265,
+    scene:"2 positions off an arched dead twisted juniper tree/log prop.",
+    why:"Natural tree props wobble — keep targets honest. Two Rabbits at 265 & 335 yd (2.2–2.8 MOA) put your rabbits to work without feeling chip-shot easy.",
+    slots:[{tid:"T014",dist:265},{tid:"T015",dist:335},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Rabbits S (265, 335 yd)", slots:[{tid:"T014",dist:265},{tid:"T015",dist:335}] },
+      { label:"2× Turkeys S (275, 350 yd)", slots:[{tid:"T016",dist:275},{tid:"T017",dist:350}] },
+      { label:"2× Boar 16\" (375, 465 yd — stretch)", slots:[{tid:"T036",dist:375},{tid:"T037",dist:465}] }
+    ]
+  },
+  {
+    uid:"st04", onx:"stage 4", title:"Long Valley", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.13396, lon:-108.33289,
+    scene:"Open sagebrush slope looking across a wide draw to sunlit badland ridges and cliffs (long).",
+    why:"Your early long-range test. Stretching the 36\" Mountain Lions to 765 & 890 yd (2.1–2.4 MOA) makes the Long Valley note earn its name while 36\" width still forgives crosswind.",
+    slots:[{tid:"T047",dist:765},{tid:"T048",dist:890},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Mountain Lions 36\" (765, 890 yd)", slots:[{tid:"T047",dist:765},{tid:"T048",dist:890}] },
+      { label:"Closer Lions (710, 830 yd)", slots:[{tid:"T047",dist:710},{tid:"T048",dist:830}] }
+    ]
+  },
+  {
+    uid:"st05", onx:"stage 5", title:"Prairie Dog Town", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.13312, lon:-108.33320,
+    scene:"Low sandstone outcrop among junipers looking out toward brush and talus (note: 4 prairie dogs).",
+    why:"Only Prairie Dog stage in the match (cut from 8 down to 4). Stretched slightly to 235–340 yd (2.0–2.8 MOA) using the 3 Prairie Dogs already out there + 1 more.",
+    slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}],
+    ideas:[
+      { label:"4× Prairie Dogs #1–#4 (235–340 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}] },
+      { label:"2× Prairie Dogs + 2× Turkeys S (235–350 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T016",dist:310},{tid:"T017",dist:350}] },
+      { label:"4× REV4 Circles 6–8\" (265–395 yd — 0 PDs)", slots:[{tid:"R4-C6-1",dist:265},{tid:"R4-C7-1",dist:315},{tid:"R4-C75",dist:355},{tid:"R4-C8-1",dist:395}] }
+    ]
+  },
+  {
+    uid:"st06", onx:"s 6", title:"Hilltop Pasture", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.13263, lon:-108.33360,
+    scene:"Sandy hilltop clearing framed between two junipers with a wide overlook across the valley.",
+    why:"Your 24\" Moo Cow & Bull Cow pair (both 3-slot, ~230 in²) can easily handle 640 & 760 yd (2.2–2.6 MOA) from this open hilltop overlook — adding another true long-mid test.",
+    slots:[{tid:"T050",dist:640},{tid:"T051",dist:760},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Moo Cow + Bull Cow 24\" (640, 760 yd)", slots:[{tid:"T050",dist:640},{tid:"T051",dist:760}] },
+      { label:"Closer Cattle (590, 700 yd)", slots:[{tid:"T050",dist:590},{tid:"T051",dist:700}] }
+    ]
+  },
+  {
+    uid:"st07", onx:"s7", title:"Bear in the Rocks", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.13214, lon:-108.33422,
+    scene:"4 positions between two large pinyon/junipers shooting into steep rocky talus (~550 yd).",
+    why:"Wider horizontal Walking Bear (M) at 560 yd (2.1 MOA) hits your ~550 yd note cleanly, stays 1-slot for easy rock setup, and handles Cameo crosswind better than the skinny Standing Bear.",
+    slots:[{tid:"T019",dist:560},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Walking Bear M (560 yd)", slots:[{tid:"T019",dist:560}] },
+      { label:"Deer M (535 yd)", slots:[{tid:"T021",dist:535}] }
+    ]
+  },
+  {
+    uid:"st08", onx:"s? (Uhrc)", title:"UHRC Detour (Side Stage?)", fmt:"1tar4pos", active:false, pinFix:null,
+    lat:39.13109, lon:-108.33172,
+    scene:"Rocky juniper hilltop ~270–300 yd OFF the main ridge line, looking straight into late-afternoon sun glare.",
+    why:"Recommended CUT from the 20-stage loop to save a 560-yd out-and-back walk — awesome as your Vortex side stage!",
+    slots:[{tid:"",dist:450},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[]
+  },
+  {
+    uid:"st09", onx:"s? (4sm@250)", title:"Small Critter Sampler", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.13118, lon:-108.33486,
+    scene:"Open grassy/sage flat shooting toward scattered junipers and a rocky hillside around 200–285 yd.",
+    why:"Skipped the tiny 4\"-tall Raccoon — runs Marmot (200), Squirrel (220), and both Ravens (255, 285 yd) right around 250 yd at a fair 2.2–2.5 MOA, while cutting Prairie Dogs in half.",
+    slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}],
+    ideas:[
+      { label:"Marmot + Squirrel + 2× Ravens (200–285 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
+      { label:"Marmot + Squirrel + Raven + Turkey S (200–295 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T016",dist:295}] },
+      { label:"2× Squirrels + 2× Ravens (205–285 yd)", slots:[{tid:"R4-SQU1",dist:205},{tid:"R4-SQU2",dist:225},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
+      { label:"2× Ravens + 2× Turkeys S (245–330 yd — bigger)", slots:[{tid:"T102",dist:245},{tid:"T103",dist:270},{tid:"T016",dist:300},{tid:"T017",dist:330}] }
+    ]
+  },
+  {
+    uid:"st10", onx:"s9", title:"Skyline Bobcat", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.13024, lon:-108.33631,
+    scene:"4 positions beside a large sandstone boulder shooting up to a sunlit skyline ridge.",
+    why:"High-contrast skyline lets you push your Medium Bobcat cleanly to 460 yd (2.2 MOA) and saves both Large Bobcats for the valley stage (s16).",
+    slots:[{tid:"T024",dist:460},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Bobcat M (460 yd)", slots:[{tid:"T024",dist:460}] },
+      { label:"Closer Skyline (415 yd)", slots:[{tid:"T024",dist:415}] }
+    ]
+  },
+  {
+    uid:"st11", onx:"s12 (prone/tri)", title:"Prone & Tripod Flock", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.12951, lon:-108.33677,
+    scene:"2 positions (prone + tripod) among sagebrush and large tan sandstone boulders.",
+    why:"Flock Cameras have a skinny pole and awkward cutouts despite their 16\" bounding box — pulling them into 300 & 350 yd off steady prone/tripod makes them a super fun, fair crowd-favorite stage.",
+    slots:[{tid:"T031",dist:300},{tid:"T032",dist:350},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Flock Cameras (300, 350 yd)", slots:[{tid:"T031",dist:300},{tid:"T032",dist:350}] },
+      { label:"Closer Flock (280, 325 yd)", slots:[{tid:"T031",dist:280},{tid:"T032",dist:325}] },
+      { label:"2× Boar 16\" (390, 485 yd — stretch)", slots:[{tid:"T036",dist:390},{tid:"T037",dist:485}] }
+    ]
+  },
+  {
+    uid:"st12", onx:"s12 (Mover)", title:"Running Coyote Mover", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.12928, lon:-108.33709,
+    scene:"4 positions on a boulder-strewn rocky bench shooting a moving target across the sage valley.",
+    why:"Single-slot Coyote 18\" at 350 yd is wide horizontally (forgives lead error!) and feels 100% authentic on a mover track.",
+    slots:[{tid:"T046",dist:350},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"New Coyote 18\" (350 yd)", slots:[{tid:"T046",dist:350}] },
+      { label:"Existing Coyote M (335 yd — lighter)", slots:[{tid:"T005",dist:335}] },
+      { label:"Running Boar 16\" (340 yd)", slots:[{tid:"T036",dist:340}] }
+    ]
+  },
+  {
+    uid:"st13", onx:"s13", title:"Book Cliffs Scree Long Bomb", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.12917, lon:-108.33742,
+    scene:"Near Lower Parking Lot; open flat looking straight at huge cliff talus/scree fans (2 targets flanking scree).",
+    why:"Signature stage of the match — your two biggest targets (30\" Bighorn Rams, 373 in²) flanking the scree at 860 & 985 yd (2.1–2.4 MOA).",
+    slots:[{tid:"T043",dist:860},{tid:"T044",dist:985},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Bighorn Rams 30\" (860, 985 yd)", slots:[{tid:"T043",dist:860},{tid:"T044",dist:985}] },
+      { label:"Closer Rams (825, 950 yd)", slots:[{tid:"T043",dist:825},{tid:"T044",dist:950}] }
+    ]
+  },
+  {
+    uid:"st14", onx:"s14", title:"Hitching Post Barricade", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.12885, lon:-108.33792,
+    scene:"Near Lower Parking Lot; 4 positions off a hitching post prop.",
+    why:"Full 12×12\" Square at 515 yd is still a generous 2.5 MOA off a barricade — rewards steady positional work without timing squads out.",
+    slots:[{tid:"T056",dist:515},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Square 12\" (515 yd)", slots:[{tid:"T056",dist:515}] },
+      { label:"Closer Square (450 yd)", slots:[{tid:"T056",dist:450}] },
+      { label:"Deer M (465 yd)", slots:[{tid:"T021",dist:465}] }
+    ]
+  },
+  {
+    uid:"st15", onx:"s15", title:"Boar Herd Up the Draw", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.12864, lon:-108.33816,
+    scene:"1 position on golden sandstone boulders next to a juniper, 4 targets near-to-far up the rocky draw.",
+    why:"Upgraded to all four matching 18\" Boars stepping 430 → 625 yd (1.9–2.7 MOA) — pushes a whole 4-target stage cleanly into mid/mid-long territory.",
+    slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}],
+    ideas:[
+      { label:"4× Boar 18\" (430–625 yd)", slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}] },
+      { label:"2× Boar 16\" + 2× Boar 18\" (350–560 yd — closer)", slots:[{tid:"T036",dist:350},{tid:"T037",dist:420},{tid:"T038",dist:490},{tid:"T039",dist:560}] }
+    ]
+  },
+  {
+    uid:"st16", onx:"s16", title:"Valley Bobcats", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.12846, lon:-108.33902,
+    scene:"Near Upper Parking Lot; rocky juniper outcrop overlooking a wide sage/juniper valley (old coyote/circles spot).",
+    why:"Large Bobcats (22\" wide) were way too close at 450 yd — pushing them to 535 & 660 yd (2.1–2.6 MOA) uses the full valley properly.",
+    slots:[{tid:"T025",dist:535},{tid:"T026",dist:660},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Bobcats L (535, 660 yd)", slots:[{tid:"T025",dist:535},{tid:"T026",dist:660}] },
+      { label:"Closer Bobcats (465, 585 yd)", slots:[{tid:"T025",dist:465},{tid:"T026",dist:585}] }
+    ]
+  },
+  {
+    uid:"st17", onx:"s18", title:"Boulder Pile Wolves", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.12848, lon:-108.33930,
+    scene:"2 positions behind a great pile of weathered tan sandstone boulders (note: only 27 yd from s16).",
+    why:"Tall 17.8\" Howling Wolves stand out clearly at 500 & 610 yd (2.0–2.4 MOA) — or swap with s21 (400ish) below if you want more room from s16.",
+    slots:[{tid:"T041",dist:500},{tid:"T042",dist:610},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"2× Howling Wolves (500, 610 yd)", slots:[{tid:"T041",dist:500},{tid:"T042",dist:610}] },
+      { label:"Closer Wolves (455, 560 yd)", slots:[{tid:"T041",dist:455},{tid:"T042",dist:560}] },
+      { label:"2× Boar 16\" (425, 515 yd)", slots:[{tid:"T036",dist:425},{tid:"T037",dist:515}] }
+    ]
+  },
+  {
+    uid:"st18", onx:"s19", title:"Diamonds Indexing", fmt:"2tar2pos", active:true, pinFix:null,
+    lat:39.12781, lon:-108.34084,
+    scene:"Gravelly sage bench built for quick side-to-side movement and fast target indexing (~470 yd).",
+    why:"Upgraded from the smaller existing Diamonds to your new 16\" Diamonds at 450 & 490 yd (~470 yd, 2.5–2.7 MOA) — keeps the pure-diamonds indexing theme at a fair size for 470 yd.",
+    slots:[{tid:"T059",dist:450},{tid:"T060",dist:490},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"New 16\" Diamonds (450, 490 yd)", slots:[{tid:"T059",dist:450},{tid:"T060",dist:490}] },
+      { label:"2× Boar 16\" (450, 490 yd — animal alt)", slots:[{tid:"T036",dist:450},{tid:"T037",dist:490}] },
+      { label:"Existing Diamonds M (450, 490 yd — spicy 1.8 MOA)", slots:[{tid:"T029",dist:450},{tid:"T030",dist:490}] }
+    ]
+  },
+  {
+    uid:"st19", onx:"s21 (coyotes)", title:"Coyote Draw", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.12780, lon:-108.34122,
+    scene:"1 position on a dirt bench between two junipers, 4 coyotes near-to-far up the draw (where bears are).",
+    why:"Swapped out the small Coyote for 3× Medium Coyotes + your new 18\" Coyote stepping 400 → 595 yd (1.8–2.5 MOA) — pure western coyote hunting.",
+    slots:[{tid:"T002",dist:400},{tid:"T003",dist:465},{tid:"T004",dist:530},{tid:"T045",dist:595}],
+    ideas:[
+      { label:"3× Coyote M + 18\" Coyote (400–595 yd)", slots:[{tid:"T002",dist:400},{tid:"T003",dist:465},{tid:"T004",dist:530},{tid:"T045",dist:595}] },
+      { label:"S → M → M → 18\" Coyotes (300–550 yd — closer)", slots:[{tid:"T001",dist:300},{tid:"T002",dist:385},{tid:"T003",dist:470},{tid:"T045",dist:550}] }
+    ]
+  },
+  {
+    uid:"st20", onx:"s21 (400ish)", title:"Dead Snag 400 (Backup)", fmt:"2tar2pos", active:false, pinFix:null,
+    lat:39.12785, lon:-108.34150,
+    scene:"Dead juniper snag with blue ground marker (~400 yd) — sits 27 yd from S18 Coyotes and 33 yd from S19 Skyline.",
+    why:"Recommended CUT to avoid crowding between S18 Coyotes and S19 Skyline. Prefer this over S16? Use the 1-click swap button.",
+    slots:[{tid:"",dist:385},{tid:"",dist:440},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[]
+  },
+  {
+    uid:"st22", onx:"s23", title:"Western Skyline", fmt:"4tar1pos", active:true, pinFix:null,
+    lat:39.12782, lon:-108.34185,
+    scene:"4 targets skylined along the grassy ridge/rimrock (watch afternoon sun glare on left).",
+    why:"Putting your big 16\" Bisons + Large Deer on the grassy skyline steps cleanly from 475 to 725 yd (2.1–2.4 MOA) right before the final Bison spread.",
+    slots:[{tid:"T033",dist:475},{tid:"T034",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}],
+    ideas:[
+      { label:"2× Bison 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T033",dist:475},{tid:"T034",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
+      { label:"Closer Skyline (430–660 yd)", slots:[{tid:"T033",dist:430},{tid:"T034",dist:500},{tid:"T022",dist:575},{tid:"T023",dist:660}] }
+    ]
+  },
+  {
+    uid:"st21", onx:"s22", title:"620-Yard Bison Spread", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.12731, lon:-108.34179,
+    scene:"Final stage: 4 spread-out natural positions on the SW rocky outcrop shooting across to rimrock (~615 yd).",
+    why:"Your 24\" Bison (263 in², 3-slot) is tailor-made for 'Big-ish target at 615 from 4 spread-out positions' — awesome closer at the SW end of the ridge.",
+    slots:[{tid:"T035",dist:620},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Bison 24\" (620 yd)", slots:[{tid:"T035",dist:620}] },
+      { label:"Stretch Bison (680 yd)", slots:[{tid:"T035",dist:680}] }
+    ]
+  }
+];
+
+const PARKING = [
+  { name:"Lower Parking", lat:39.12891, lon:-108.33758 },
+  { name:"Upper Parking", lat:39.12807, lon:-108.33938 }
+];
+
+// ============================================================
+// 4. STATE & HELPERS
+// ============================================================
+const STORAGE_KEY = "cameo_nrl_simple_v9";
+let stages = loadState();
+let currentTab = "stages";
+let stageFilter = "active";
+let bankFilter = "all";
+let bankSearch = "";
+let selectedMapUid = "st13";
+let openEditUid = null;
+
+function encodePlanHash(list) {
+  const fmts = ["1tar4pos","2tar2pos","4tar1pos"];
+  const compact = list.map(s => [s.uid, s.active ? 1 : 0, fmts.indexOf(s.fmt), s.slots.slice(0, fmtCount(s.fmt)).map(sl => [sl.tid || "", Number(sl.dist) || 400])]);
+  return btoa(unescape(encodeURIComponent(JSON.stringify(compact)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodePlanHash(hashStr) {
+  const m = (hashStr || "").match(/plan=([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  let b64 = m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while (b64.length % 4) b64 += "=";
+  const compact = JSON.parse(decodeURIComponent(escape(atob(b64))));
+  if (!Array.isArray(compact) || compact.length !== DEFAULT_STAGES.length) return null;
+  const fmts = ["1tar4pos","2tar2pos","4tar1pos"];
+  const base = JSON.parse(JSON.stringify(DEFAULT_STAGES));
+  const byUid = Object.fromEntries(base.map(s => [s.uid, s]));
+  const ordered = [];
+  for (const row of compact) {
+    const s = byUid[row[0]];
+    if (!s) return null;
+    s.active = !!row[1];
+    s.fmt = fmts[row[2]] || s.fmt;
+    const sls = Array.isArray(row[3]) ? row[3] : [];
+    for (let i = 0; i < 4; i++) s.slots[i] = sls[i] ? { tid: sls[i][0] || "", dist: Number(sls[i][1]) || 400 } : { tid: "", dist: 400 };
+    ordered.push(s);
+  }
+  return ordered;
+}
+function loadState() {
+  try {
+    const fromHash = decodePlanHash(window.location.hash);
+    if (fromHash) return fromHash;
+  } catch (e) {}
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === DEFAULT_STAGES.length) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STAGES));
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stages)); } catch (e) {} }
+
+function fmtCount(fmt) { return fmt === "1tar4pos" ? 1 : fmt === "2tar2pos" ? 2 : 4; }
+function fmtInfo(fmt) {
+  if (fmt === "1tar4pos") return { pill:"1tar4pos", cls:"fmt-purple", hex:"#7e22ce" };
+  if (fmt === "2tar2pos") return { pill:"2tar2pos", cls:"fmt-brown",  hex:"#b45309" };
+  return                         { pill:"4tar1pos", cls:"fmt-green",  hex:"#15803d" };
+}
+function svgThumb(t, w = 54, h = 44) {
+  if (!t || !SILHOUETTES[t.shape]) return `<div class="rounded border border-dashed border-[var(--border)] flex items-center justify-center text-xs text-[var(--muted-foreground)]" style="width:${w}px;height:${h}px">?</div>`;
+  const sh = SILHOUETTES[t.shape];
+  return `<svg class="steel-svg shrink-0" viewBox="${sh.vb}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"><path d="${sh.d}"/></svg>`;
+}
+function calcMoa(t, dist) {
+  if (!t || !dist) return null;
+  return t.eqD / (1.047 * (dist / 100));
+}
+function moaTag(moa) {
+  if (moa < 1.35) return { txt:`${moa.toFixed(1)} MOA · Hard`, cls:"tag-hard" };
+  if (moa < 1.65) return { txt:`${moa.toFixed(1)} MOA · Spicy`, cls:"tag-spicy" };
+  if (moa <= 2.8) return { txt:`${moa.toFixed(1)} MOA`, cls:"tag-good" };
+  return                 { txt:`${moa.toFixed(1)} MOA · Big`, cls:"tag-easy" };
+}
+function distYds(a, b) {
+  const R = 6371000, rad = Math.PI / 180;
+  const p1 = a.lat*rad, p2 = b.lat*rad, dp = (b.lat-a.lat)*rad, dl = (b.lon-a.lon)*rad;
+  return 2*R*Math.asin(Math.sqrt(Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2)) * 1.09361;
+}
+function getAssignments() {
+  const map = new Map();
+  let n = 0;
+  for (const s of stages) {
+    if (!s.active) continue;
+    n++;
+    for (let i = 0; i < fmtCount(s.fmt); i++) {
+      const sl = s.slots[i];
+      if (sl?.tid) map.set(sl.tid, { stageNum: n, title: s.title, onx: s.onx, uid: s.uid, slotIdx: i, dist: sl.dist });
+    }
+  }
+  return map;
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+
+// ============================================================
+// 5. TOP SUMMARY & DISTANCE MIX BAR
+// ============================================================
+function renderSummary() {
+  const active = stages.filter(s => s.active);
+  const c = { "1tar4pos":0, "2tar2pos":0, "4tar1pos":0 };
+  const dists = [];
+  let heavy = 0;
+  for (const s of active) {
+    c[s.fmt]++;
+    for (let i = 0; i < fmtCount(s.fmt); i++) {
+      const sl = s.slots[i];
+      if (sl?.tid && TARGET_BY_ID[sl.tid]) {
+        dists.push(Number(sl.dist));
+        if (TARGET_BY_ID[sl.tid].slots === 3) heavy++;
+      }
+    }
+  }
+  const avg = dists.length ? Math.round(dists.reduce((a,b)=>a+b,0) / dists.length) : 0;
+  const minD = dists.length ? Math.min(...dists) : 0;
+  const maxD = dists.length ? Math.max(...dists) : 0;
+  const bShort = dists.filter(d => d < 350).length;
+  const bMid   = dists.filter(d => d >= 350 && d < 500).length;
+  const bMLong = dists.filter(d => d >= 500 && d < 650).length;
+  const bLong  = dists.filter(d => d >= 650).length;
+  const tot = Math.max(1, dists.length);
+
+  document.getElementById("nav-stage-ct").textContent = `(${active.length})`;
+
+  document.getElementById("summary-bar").innerHTML = `
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+      <span class="font-semibold font-mono ${active.length === 20 ? 'text-[#166534]' : 'text-[#92400e]'}">${active.length} / 20 Stages</span>
+      <span class="flex items-center gap-1.5 font-mono">
+        <span class="px-2 py-0.5 rounded-full fmt-purple">${c["1tar4pos"]} × 1tar4pos</span>
+        <span class="px-2 py-0.5 rounded-full fmt-brown">${c["2tar2pos"]} × 2tar2pos</span>
+        <span class="px-2 py-0.5 rounded-full fmt-green">${c["4tar1pos"]} × 4tar1pos</span>
+      </span>
+      <span class="font-mono text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${dists.length}</strong> / 73 match targets used (${73 - dists.length} spares)</span>
+      <span class="font-mono text-[var(--muted-foreground)]">Avg <strong class="text-[var(--foreground)]">${avg} yd</strong> (${minD}–${maxD} yd)</span>
+    </div>
+
+    <!-- Clean Visual Distance Mix Bar -->
+    <div class="space-y-1">
+      <div class="flex h-3 rounded-full overflow-hidden border border-[var(--border)] bg-[#f1f0ec]">
+        <div style="width:${(bShort/tot)*100}%; background:#22c55e" title="Short (<350 yd): ${bShort}"></div>
+        <div style="width:${(bMid/tot)*100}%; background:#0ea5e9" title="Mid (350–499 yd): ${bMid}"></div>
+        <div style="width:${(bMLong/tot)*100}%; background:#f59e0b" title="Mid-Long (500–649 yd): ${bMLong}"></div>
+        <div style="width:${(bLong/tot)*100}%; background:#ef4444" title="Long (650+ yd): ${bLong}"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+        <div class="flex flex-wrap gap-x-3 gap-y-1">
+          <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#22c55e"></span>&lt;350 yd: <strong>${bShort}</strong></span>
+          <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#0ea5e9"></span>350–499: <strong>${bMid}</strong></span>
+          <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#f59e0b"></span>500–649: <strong>${bMLong}</strong></span>
+          <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#ef4444"></span>650+: <strong>${bLong}</strong></span>
+        </div>
+        <span>${heavy} heavy 3-slot targets · 3 truing bars on zero range</span>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// 6. STAGE CARDS (CLEAN, OBVIOUS, SCANNABLE!)
+// ============================================================
+function ideaMatchesStage(s, idea) {
+  if (idea.slots.length !== fmtCount(s.fmt)) return false;
+  return idea.slots.every((isl, idx) => s.slots[idx]?.tid === isl.tid && Number(s.slots[idx]?.dist) === Number(isl.dist));
+}
+
+function renderStages() {
+  const assignments = getAssignments();
+
+  document.querySelectorAll(".flt-btn").forEach(btn => {
+    const on = btn.dataset.filter === stageFilter;
+    btn.className = `flt-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer transition ${
+      on ? "bg-[#1f513f] text-white border-[#1f513f]" : "bg-white text-[#52525b] border-[#dfddd6] hover:text-[#18181b]"
+    }`;
+  });
+
+  let sNum = 0;
+  const activeNums = new Map();
+  stages.forEach(s => { if (s.active) activeNums.set(s.uid, ++sNum); });
+
+  const mainList = stages.filter(s => {
+    if (stageFilter === "active") return s.active;
+    if (stageFilter === "all") return true;
+    return s.active && s.fmt === stageFilter;
+  });
+
+  document.getElementById("stage-list").innerHTML = mainList.map(s => {
+    const info = fmtInfo(s.fmt);
+    const num = activeNums.get(s.uid);
+    const nSlots = fmtCount(s.fmt);
+    const isEditing = openEditUid === s.uid;
+
+    // Clean visual target cards (just silhouette + name + distance + simple MOA tag!)
+    const targetTiles = Array.from({ length: nSlots }, (_, i) => {
+      const sl = s.slots[i] || { tid:"", dist:400 };
+      const t = sl.tid ? TARGET_BY_ID[sl.tid] : null;
+      const moa = calcMoa(t, sl.dist);
+      const tag = moa !== null ? moaTag(moa) : null;
+      return `
+        <div class="bg-[#faf9f6] border border-[var(--border)] rounded-xl px-3 py-2.5 flex items-center gap-3 min-w-[175px] flex-1">
+          ${svgThumb(t, 52, 42)}
+          <div class="min-w-0">
+            <div class="text-xs font-bold leading-snug truncate">${t ? t.name : "Unassigned"}</div>
+            <div class="text-sm font-extrabold font-mono tabular-nums text-[#1f513f]">${t ? sl.dist + " yd" : "—"}</div>
+            <div class="flex flex-wrap items-center gap-1 mt-0.5">
+              ${tag ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded ${tag.cls}">${tag.txt}</span>` : ""}
+              ${t?.slots === 3 ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-spicy">3-slot</span>` : ""}
+              ${t?.rev4 ? `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-rev4">REV4</span>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // 1-click Idea Buttons
+    const ideasHtml = (s.active && s.ideas && s.ideas.length) ? `
+      <div class="flex flex-wrap items-center gap-1.5 pt-1">
+        <span class="text-xs font-semibold text-[var(--muted-foreground)] mr-1">Ideas:</span>
+        ${s.ideas.map((idea, idx) => {
+          const isCurrent = ideaMatchesStage(s, idea);
+          return `<button type="button" data-uid="${s.uid}" data-idea="${idx}" class="idea-btn text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${
+            isCurrent
+              ? "bg-[#1f513f] text-white border-[#1f513f] font-semibold"
+              : "bg-white text-[#18181b] border-[#d6d3cb] hover:border-[#1f513f]"
+          }">${isCurrent ? "✓ " : "Try: "}${idea.label}</button>`;
+        }).join("")}
+      </div>
+    ` : "";
+
+    // Optional Expandable Edit Drawer (keeps default view ultra-clean!)
+    const editDrawer = (s.active && isEditing) ? `
+      <div class="mt-2 pt-3 border-t border-[var(--border)] space-y-2.5 bg-[#faf9f6] -mx-4 -mb-4 px-4 pb-4 rounded-b-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-semibold">Stage Format:</span>
+            <select data-uid="${s.uid}" class="ed-fmt text-xs rounded-md px-2 py-1">
+              <option value="1tar4pos" ${s.fmt==="1tar4pos"?"selected":""}>1tar4pos (1 target, 4 pos)</option>
+              <option value="2tar2pos" ${s.fmt==="2tar2pos"?"selected":""}>2tar2pos (2 targets, 2 pos)</option>
+              <option value="4tar1pos" ${s.fmt==="4tar1pos"?"selected":""}>4tar1pos (4 targets, 1 pos)</option>
+            </select>
+          </div>
+          <button type="button" data-uid="${s.uid}" class="ed-cut text-xs px-2.5 py-1 rounded-md border border-[#fca5a5] text-[#991b1b] bg-[#fee2e2] cursor-pointer">
+            Cut This Stage
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${Array.from({ length: nSlots }, (_, idx) => {
+            const sl = s.slots[idx] || { tid:"", dist:400 };
+            const opts = TARGET_BANK.filter(t => !t.skip).map(t => {
+              const owner = assignments.get(t.id);
+              const mine = owner && owner.uid === s.uid && owner.slotIdx === idx;
+              const taken = owner && !mine;
+              return `<option value="${t.id}" ${sl.tid===t.id?"selected":""} ${taken?"disabled":""}>${t.id} · ${t.name} (${t.band} yd)${t.truing?" [Zero]":""}${taken?" [Stg "+owner.stageNum+"]":""}</option>`;
+            }).join("");
+            return `
+              <div class="bg-white border border-[var(--border)] rounded-lg p-2.5 space-y-2">
+                <div class="text-xs font-semibold text-[var(--muted-foreground)]">Target ${idx+1}</div>
+                <select data-uid="${s.uid}" data-slot="${idx}" class="ed-sel w-full text-xs rounded px-2 py-1.5">
+                  <option value="">— None —</option>
+                  ${opts}
+                </select>
+                <div class="flex items-center gap-2">
+                  <input type="range" min="150" max="1050" step="5" value="${sl.dist}" data-uid="${s.uid}" data-slot="${idx}" class="ed-rng flex-1" />
+                  <input type="number" min="100" max="1200" step="5" value="${sl.dist}" data-uid="${s.uid}" data-slot="${idx}" class="ed-num w-16 text-xs font-mono text-right rounded px-1.5 py-1" />
+                  <span class="text-xs text-[var(--muted-foreground)]">yd</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    return `
+      <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 shadow-xs ${s.active ? '' : 'opacity-65'}">
+        <!-- Top Row: Stage Number + Name + Format + Edit -->
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              ${s.active
+                ? `<span class="text-xs font-bold font-mono px-2.5 py-0.5 rounded-full bg-[#1f513f] text-white">Stage ${num}</span>`
+                : `<span class="text-xs font-bold font-mono px-2.5 py-0.5 rounded-full tag-muted">CUT</span>`
+              }
+              <h2 class="text-base font-bold leading-tight">${s.title}</h2>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">(${s.onx})</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full ${info.cls}">${info.pill}</span>
+              ${s.pinFix ? `<span class="text-xs px-2 py-0.5 rounded-full tag-spicy font-medium">Fix onX pin: ${s.pinFix}</span>` : ""}
+            </div>
+            <p class="text-xs text-[var(--foreground)]"><strong>Setup:</strong> ${s.scene}</p>
+            <p class="text-xs text-[var(--muted-foreground)]"><strong>Why it works:</strong> ${s.why}</p>
+          </div>
+          ${s.active
+            ? `<button type="button" data-uid="${s.uid}" class="toggle-edit text-xs font-medium px-3 py-1 rounded-lg border border-[var(--border)] bg-[#f6f5f1] hover:bg-[#ebe9e2] cursor-pointer shrink-0">${isEditing ? "Done" : "Edit"}</button>`
+            : `<button type="button" data-uid="${s.uid}" class="restore-stg text-xs font-semibold px-3 py-1 rounded-lg bg-[#1f513f] text-white cursor-pointer shrink-0">Add to Match</button>`
+          }
+        </div>
+
+        <!-- Clean Silhouette + Distance Row -->
+        ${s.active ? `<div class="flex flex-wrap gap-2">${targetTiles}</div>` : ""}
+
+        <!-- 1-Click Ideas -->
+        ${ideasHtml}
+
+        <!-- Optional Manual Edit Drawer -->
+        ${editDrawer}
+      </article>
+    `;
+  }).join("");
+
+  // Cut / Backup Stages Box (shown beneath Active list when filter === 'active')
+  const cutStages = stages.filter(s => !s.active);
+  const cutEl = document.getElementById("cut-section");
+  if (stageFilter === "active" && cutStages.length) {
+    const s18Active = stages.find(x => x.uid === "st17")?.active;
+    const s21Cut = !stages.find(x => x.uid === "st20")?.active;
+    cutEl.innerHTML = `
+      <div class="bg-[var(--card)] border border-dashed border-[#c9c6bc] rounded-2xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">Trimmed Out to Hit 20 Stages (${cutStages.length})</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Keep these as backups or swap them back in anytime.</p>
+          </div>
+          ${(s18Active && s21Cut) ? `<button id="btn-swap-18-21" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#1f513f] text-[#1f513f] bg-white hover:bg-[#f0fdf4] cursor-pointer">Swap s18 ↔ s21 (400ish)</button>` : ""}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          ${cutStages.map(c => `
+            <div class="bg-[#faf9f6] border border-[var(--border)] rounded-xl p-3 flex items-start justify-between gap-2.5">
+              <div class="space-y-0.5 text-xs">
+                <div class="font-bold">${c.title} <span class="font-mono font-normal text-[var(--muted-foreground)]">(${c.onx})</span></div>
+                <p class="text-[var(--muted-foreground)]">${c.why}</p>
+              </div>
+              <button type="button" data-uid="${c.uid}" class="restore-stg text-xs font-medium px-2.5 py-1 rounded-md border border-[var(--border)] bg-white hover:border-[#1f513f] shrink-0 cursor-pointer">Add In</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  } else {
+    cutEl.innerHTML = "";
+  }
+}
+
+// ============================================================
+// 7. CAMEO RIDGE MAP (TAB 2)
+// ============================================================
+function renderMap() {
+  const svg = document.getElementById("ridge-svg");
+  const allPts = [...stages, ...PARKING];
+  const minLat = Math.min(...allPts.map(p=>p.lat)) - 0.0007, maxLat = Math.max(...allPts.map(p=>p.lat)) + 0.0007;
+  const minLon = Math.min(...allPts.map(p=>p.lon)) - 0.0009, maxLon = Math.max(...allPts.map(p=>p.lon)) + 0.0009;
+  const W = 760, H = 440, pad = 42, cosLat = Math.cos(39.13*Math.PI/180);
+  const lonSpan = (maxLon-minLon)*cosLat, latSpan = maxLat-minLat;
+  const scale = Math.min((W-2*pad)/lonSpan, (H-2*pad)/latSpan);
+  const ox = (W - lonSpan*scale)/2, oy = (H - latSpan*scale)/2;
+  const proj = (lat, lon) => ({ x: ox + (lon-minLon)*cosLat*scale, y: H - (oy + (lat-minLat)*scale) });
+
+  let html = `<text x="${W-30}" y="22" fill="#52525b" font-size="12" font-family="monospace" font-weight="bold">N ↑</text>`;
+  html += `<text x="14" y="22" fill="#52525b" font-size="12" font-family="monospace">Book Cliffs Escarpment (NW / Downrange) ↖</text>`;
+
+  const active = stages.filter(s => s.active);
+  if (active.length > 1) {
+    const pts = active.map(s => { const p = proj(s.lat, s.lon); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
+    html += `<polyline points="${pts}" fill="none" stroke="#71717a" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.6"/>`;
+  }
+  for (let i = 0; i < active.length; i++) {
+    for (let j = i+1; j < active.length; j++) {
+      if (distYds(active[i], active[j]) < 35) {
+        const p1 = proj(active[i].lat, active[i].lon), p2 = proj(active[j].lat, active[j].lon);
+        html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#ef4444" stroke-width="3" opacity="0.8"/>`;
+      }
+    }
+  }
+  for (const pk of PARKING) {
+    const p = proj(pk.lat, pk.lon);
+    html += `<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" rx="2" fill="#ca8a04" stroke="#ffffff" stroke-width="1.5"/>
+             <text x="${p.x+10}" y="${p.y+14}" fill="#52525b" font-size="12" font-family="monospace">${pk.name}</text>`;
+  }
+
+  let n = 0;
+  const numMap = new Map();
+  stages.forEach(s => { if (s.active) numMap.set(s.uid, ++n); });
+
+  for (const s of stages) {
+    const p = proj(s.lat, s.lon), info = fmtInfo(s.fmt), sel = s.uid === selectedMapUid, num = numMap.get(s.uid), r = sel ? 12 : 9.5;
+    html += `<g class="map-pin cursor-pointer" data-uid="${s.uid}">
+      ${sel ? `<circle cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="#18181b" stroke-width="2"/>` : ""}
+      <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${s.active ? info.hex : '#ffffff'}" stroke="${info.hex}" stroke-width="2.2" ${s.active ? '' : 'stroke-dasharray="3 2"'}/>
+      <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="${s.active ? '#ffffff' : info.hex}" font-size="12" font-weight="bold" font-family="monospace">${s.active ? num : '×'}</text>
+    </g>`;
+  }
+  const sb = 0.001644 * scale;
+  html += `<g transform="translate(16,${H-20})"><line x1="0" y1="0" x2="${sb.toFixed(1)}" y2="0" stroke="#18181b" stroke-width="2"/><text x="${(sb+8).toFixed(1)}" y="4" fill="#52525b" font-size="12" font-family="monospace">~200 yds</text></g>`;
+  svg.innerHTML = html;
+
+  const sel = stages.find(s => s.uid === selectedMapUid) || stages[0];
+  const info = fmtInfo(sel.fmt), num = numMap.get(sel.uid);
+  const tList = Array.from({ length: fmtCount(sel.fmt) }, (_, i) => {
+    const sl = sel.slots[i], t = sl?.tid ? TARGET_BY_ID[sl.tid] : null;
+    return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-[var(--border)] last:border-0 text-xs">
+      <div class="flex items-center gap-2">${svgThumb(t, 34, 26)} <span class="font-medium">${t ? t.name : "Unassigned"}</span></div>
+      <span class="font-mono font-bold text-[#1f513f]">${t ? sl.dist + " yd" : "—"}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("map-inspector").innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-full ${sel.active ? 'bg-[#1f513f] text-white' : 'tag-muted'}">${sel.active ? 'Stage ' + num : 'CUT'}</span>
+        <h3 class="text-sm font-bold mt-1">${sel.title} <span class="font-mono font-normal text-[var(--muted-foreground)]">(${sel.onx})</span></h3>
+      </div>
+      <button id="map-toggle" data-uid="${sel.uid}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#f6f5f1] cursor-pointer">${sel.active ? "Cut" : "Add In"}</button>
+    </div>
+    <span class="inline-block text-xs px-2 py-0.5 rounded-full ${info.cls}">${info.pill}</span>
+    <p class="text-xs">${sel.scene}</p>
+    <p class="text-xs text-[var(--muted-foreground)]">${sel.why}</p>
+    <div class="bg-[#faf9f6] border border-[var(--border)] rounded-xl px-3 py-1">${tList}</div>
+  `;
+}
+
+// ============================================================
+// 8. TARGET BANK & INCH-SCALE WALL (TAB 3)
+// ============================================================
+function renderBank() {
+  const uniq = new Map();
+  for (const t of TARGET_BANK) {
+    const k = t.shape + "|" + t.w + "|" + t.h;
+    if (!uniq.has(k)) uniq.set(k, { t, qty: 0 });
+    uniq.get(k).qty++;
+  }
+  const pxPerIn = 3.5;
+  document.getElementById("scale-wall").innerHTML = [...uniq.values()].sort((a,b) => a.t.eqD - b.t.eqD).map(({ t, qty }) => {
+    const sh = SILHOUETTES[t.shape];
+    return `<div class="bg-white border border-[var(--border)] rounded-xl p-2 flex flex-col items-center justify-end gap-1">
+      <svg class="steel-svg" viewBox="${sh.vb}" width="${Math.max(14, t.w*pxPerIn).toFixed(1)}" height="${Math.max(14, t.h*pxPerIn).toFixed(1)}" preserveAspectRatio="xMidYMid meet"><path d="${sh.d}"/></svg>
+      <div class="text-center leading-tight">
+        <div class="text-xs font-semibold">${t.name} <span class="font-mono text-[var(--muted-foreground)]">×${qty}</span></div>
+        <div class="text-xs font-mono text-[var(--muted-foreground)]">${t.est?"~":""}${t.w}×${t.h}"</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".bf-btn").forEach(btn => {
+    const on = btn.dataset.bf === bankFilter;
+    btn.className = `bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer transition ${
+      on ? "bg-[#1f513f] text-white border-[#1f513f]" : "bg-white text-[#52525b] border-[#dfddd6]"
+    }`;
+  });
+
+  const assignments = getAssignments();
+  const q = bankSearch.trim().toLowerCase();
+  const rows = TARGET_BANK.filter(t => {
+    const used = assignments.has(t.id);
+    if (bankFilter === "used" && !used) return false;
+    if (bankFilter === "spare" && (used || t.truing || t.skip)) return false;
+    if (bankFilter === "rev4" && !t.rev4) return false;
+    if (bankFilter === "heavy" && t.slots !== 3) return false;
+    if (q && !(t.id + " " + t.name + " " + t.type).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("bank-tbody").innerHTML = rows.map(t => {
+    const a = assignments.get(t.id);
+    return `<tr>
+      <td class="py-1.5 px-2.5">${svgThumb(t, 40, 30)}</td>
+      <td class="py-2 px-2.5">
+        <span class="font-semibold">${t.name}</span>
+        <span class="font-mono text-[var(--muted-foreground)] ml-1">${t.id}</span>
+        ${t.rev4 ? `<span class="ml-1 px-1.5 py-0.5 rounded tag-rev4 font-mono">REV4</span>` : ""}
+      </td>
+      <td class="py-2 px-2.5 font-mono">${t.est?"~":""}${t.w} × ${t.h}</td>
+      <td class="py-2 px-2.5 font-mono">${t.slots === 3 ? `<span class="px-1.5 py-0.5 rounded tag-spicy">3-slot</span>` : "1"}</td>
+      <td class="py-2 px-2.5 font-mono">${t.band} yd</td>
+      <td class="py-2 px-2.5 font-mono">
+        ${t.truing ? `<span class="px-2 py-0.5 rounded-full tag-muted">Zero Range</span>`
+          : t.skip ? `<span class="px-2 py-0.5 rounded-full tag-hard">Excluded (Too Small)</span>`
+          : a ? `<span class="px-2 py-0.5 rounded-full tag-good">Stg ${a.stageNum} · ${a.dist} yd</span>`
+          : `<span class="text-[var(--muted-foreground)]">Spare</span>`}
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+// ============================================================
+// 9. ACTIONS & EVENTS
+// ============================================================
+function renderAll() {
+  renderSummary();
+  if (currentTab === "stages") renderStages();
+  if (currentTab === "map") renderMap();
+  if (currentTab === "bank") renderBank();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentTab = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+    ["stages","map","bank"].forEach(id => document.getElementById("panel-"+id).classList.toggle("hidden", id !== currentTab));
+    renderAll();
+  });
+});
+
+document.getElementById("stage-filters").addEventListener("click", e => {
+  const b = e.target.closest(".flt-btn");
+  if (!b) return;
+  stageFilter = b.dataset.filter;
+  renderStages();
+});
+
+document.getElementById("panel-stages").addEventListener("click", e => {
+  // Expand / collapse Edit drawer
+  const editBtn = e.target.closest(".toggle-edit");
+  if (editBtn) {
+    openEditUid = openEditUid === editBtn.dataset.uid ? null : editBtn.dataset.uid;
+    renderStages();
+    return;
+  }
+  // 1-click Idea swap
+  const ideaBtn = e.target.closest(".idea-btn");
+  if (ideaBtn) {
+    const s = stages.find(x => x.uid === ideaBtn.dataset.uid);
+    const idea = s?.ideas?.[Number(ideaBtn.dataset.idea)];
+    if (!s || !idea) return;
+    const assigned = getAssignments();
+    for (const isl of idea.slots) {
+      const owner = assigned.get(isl.tid);
+      if (owner && owner.uid !== s.uid) {
+        showToast(`${TARGET_BY_ID[isl.tid].name} (${isl.tid}) is currently on Stage ${owner.stageNum} — free it first or swap manually.`);
+        return;
+      }
+    }
+    idea.slots.forEach((isl, i) => { s.slots[i] = { tid: isl.tid, dist: isl.dist }; });
+    saveState();
+    renderAll();
+    showToast(`Updated ${s.title} → ${idea.label}`);
+    return;
+  }
+  // Cut stage from edit drawer
+  const cutBtn = e.target.closest(".ed-cut");
+  if (cutBtn) {
+    const s = stages.find(x => x.uid === cutBtn.dataset.uid);
+    if (s) { s.active = false; openEditUid = null; saveState(); renderAll(); }
+    return;
+  }
+  // Restore cut stage
+  const resBtn = e.target.closest(".restore-stg");
+  if (resBtn) {
+    const s = stages.find(x => x.uid === resBtn.dataset.uid);
+    if (s) {
+      const taken = getAssignments();
+      s.slots.forEach(sl => { if (sl.tid && taken.has(sl.tid)) sl.tid = ""; });
+      s.active = true;
+      saveState();
+      renderAll();
+    }
+    return;
+  }
+  // 1-click swap s18 <-> s21 (400ish)
+  if (e.target.closest("#btn-swap-18-21")) {
+    const s18 = stages.find(x => x.uid === "st17");
+    const s21 = stages.find(x => x.uid === "st20");
+    if (s18 && s21) {
+      s21.slots = JSON.parse(JSON.stringify(s18.slots));
+      s21.ideas = JSON.parse(JSON.stringify(s18.ideas));
+      s18.active = false;
+      s21.active = true;
+      saveState();
+      renderAll();
+      showToast("Swapped s18 out and moved its targets onto s21 (400ish).");
+    }
+  }
+});
+
+document.getElementById("panel-stages").addEventListener("change", e => {
+  const el = e.target, uid = el.dataset.uid;
+  if (!uid) return;
+  const s = stages.find(x => x.uid === uid);
+  if (!s) return;
+  if (el.classList.contains("ed-fmt")) s.fmt = el.value;
+  else if (el.classList.contains("ed-sel")) s.slots[Number(el.dataset.slot)].tid = el.value;
+  else if (el.classList.contains("ed-num")) s.slots[Number(el.dataset.slot)].dist = Math.max(100, Math.min(1200, Number(el.value)||400));
+  saveState();
+  renderAll();
+});
+
+document.getElementById("panel-stages").addEventListener("input", e => {
+  const el = e.target;
+  if (!el.classList.contains("ed-rng")) return;
+  const s = stages.find(x => x.uid === el.dataset.uid);
+  if (!s) return;
+  s.slots[Number(el.dataset.slot)].dist = Number(el.value);
+  saveState();
+  const num = el.parentElement.querySelector(".ed-num");
+  if (num) num.value = el.value;
+  renderSummary();
+});
+
+document.getElementById("ridge-svg").addEventListener("click", e => {
+  const pin = e.target.closest(".map-pin");
+  if (pin) { selectedMapUid = pin.dataset.uid; renderMap(); }
+});
+document.getElementById("map-inspector").addEventListener("click", e => {
+  const b = e.target.closest("#map-toggle");
+  if (!b) return;
+  const s = stages.find(x => x.uid === b.dataset.uid);
+  if (!s) return;
+  if (!s.active) {
+    const taken = getAssignments();
+    s.slots.forEach(sl => { if (sl.tid && taken.has(sl.tid)) sl.tid = ""; });
+  }
+  s.active = !s.active;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("bank-filters").addEventListener("click", e => {
+  const b = e.target.closest(".bf-btn");
+  if (b) { bankFilter = b.dataset.bf; renderBank(); }
+});
+document.getElementById("bank-search").addEventListener("input", e => {
+  bankSearch = e.target.value; renderBank();
+});
+
+document.getElementById("btn-share-link").addEventListener("click", () => {
+  const hash = "#plan=" + encodePlanHash(stages);
+  const url = window.location.origin && window.location.origin !== "null"
+    ? window.location.origin + window.location.pathname + hash
+    : window.location.href.split("#")[0] + hash;
+  try { window.history.replaceState(null, "", hash); } catch (e) {}
+  const done = () => showToast("Copied shareable link with your current edits! Text or email it back and forth.");
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done).catch(() => {
+    const ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+  });
+});
+
+document.getElementById("btn-export-tsv").addEventListener("click", () => {
+  const active = stages.filter(s => s.active);
+  const tsv = active.map((s, idx) => {
+    const n = fmtCount(s.fmt), cols = [idx+1, s.fmt];
+    for (let i = 0; i < 4; i++) {
+      if (i < n && s.slots[i]?.tid && TARGET_BY_ID[s.slots[i].tid]) cols.push(TARGET_BY_ID[s.slots[i].tid].label, s.slots[i].dist);
+      else cols.push("", "");
+    }
+    return cols.join("\t");
+  }).join("\n");
+  const done = () => showToast(`Copied ${active.length} stages! Paste into cell A2 of your Google Sheets "Stages" tab.`);
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(tsv).then(done).catch(() => {
+    const ta = document.createElement("textarea"); ta.value = tsv; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+  });
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  stages = JSON.parse(JSON.stringify(DEFAULT_STAGES));
+  openEditUid = null;
+  saveState();
+  renderAll();
+  showToast("Reset to the recommended 20-stage plan.");
+});
+
+renderAll();
+</script>
+</body>
+</html>
