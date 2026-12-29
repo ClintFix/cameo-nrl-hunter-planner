@@ -248,8 +248,8 @@ const TARGET_BANK = [
   { id:"T029", label:"T029 | Diamonds (M) #1",      name:"Diamond (M)",      type:"Diamond",       status:"Existing", shape:"EX_DIAMOND",   w:11.0,  h:11.0,  eqD:8.8,  est:true,  slots:1, band:"250–380" },
   { id:"T030", label:"T030 | Diamonds (M) #2",      name:"Diamond (M)",      type:"Diamond",       status:"Existing", shape:"EX_DIAMOND",   w:11.0,  h:11.0,  eqD:8.8,  est:true,  slots:1, band:"250–380" },
 
-  { id:"T031", label:"T031 | Flock Camera 16in #1",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"275–360" },
-  { id:"T032", label:"T032 | Flock Camera 16in #2",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"275–360" },
+  { id:"T031", label:"T031 | Flock Camera 16in #1",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"Side Stage", side:true },
+  { id:"T032", label:"T032 | Flock Camera 16in #2",       name:"Flock Camera 16\"", type:"Flock Camera",  status:"New", shape:"CAM",   w:16.0,  h:16.31, eqD:8.2,  est:false, slots:1, band:"Side Stage", side:true },
   { id:"T033", label:"T033 | Bison 16in #1",              name:"Bison 16\"",        type:"Bison",         status:"New", shape:"B16",   w:16.0,  h:11.30, eqD:12.2, est:false, slots:1, band:"400–575" },
   { id:"T034", label:"T034 | Bison 16in #2",              name:"Bison 16\"",        type:"Bison",         status:"New", shape:"B16",   w:16.0,  h:11.30, eqD:12.2, est:false, slots:1, band:"400–575" },
   { id:"T035", label:"T035 | Bison 24in #1",              name:"Bison 24\"",        type:"Bison",         status:"New", shape:"B24",   w:24.0,  h:16.95, eqD:18.3, est:false, slots:3, band:"600–850" },
@@ -310,36 +310,36 @@ const DEFAULT_STAGES = [
     uid:"st01", onx:"Stage 1", title:"Ridge Opener", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.13493, lon:-108.33169,
     scene:"Opening 4-position stage on the NE ridge.",
-    why:"Standing Bear is tall (easy to spot) but narrow across the torso (~7–8\" wide), so keeping it at 385 yd keeps wind fair on Stage 1 — or swap in a wider Walking Bear M / Deer M to open near 500 yd.",
+    why:"Standing Bear is tall (easy to spot) but narrow across the torso (~7–8\" wide), so keeping it at 385 yd keeps wind fair on Stage 1.",
     slots:[{tid:"T028",dist:385},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Standing Bear (385 yd — wind-safe)", slots:[{tid:"T028",dist:385}] },
-      { label:"Deer M (475 yd — wider torso)", slots:[{tid:"T021",dist:475}] },
-      { label:"Walking Bear M (515 yd — push opener)", slots:[{tid:"T020",dist:515}] }
+      { label:"Bobcat M (450 yd — wider)", slots:[{tid:"T024",dist:450}] },
+      { label:"Diamond 16\" (510 yd — push opener)", slots:[{tid:"T059",dist:510}] }
     ]
   },
   {
     uid:"st02", onx:"stage 2", title:"Open Sage Porcupines", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.13450, lon:-108.33237,
-    scene:"Gravelly juniper ridge looking out across open sagebrush toward the banded cliffs (1 pos, 4 tar — pin updated to Green on onX).",
-    why:"Swapped off the short 6–8\" circles onto all 4 matching 13\" Porcupines stepping out from 415 to 580 yd (1.8–2.6 MOA) across the open sage basin.",
-    slots:[{tid:"T052",dist:415},{tid:"T053",dist:470},{tid:"T054",dist:525},{tid:"T055",dist:580}],
+    scene:"Gravelly juniper ridge looking out across open sagebrush toward the banded cliffs (1 pos, 4 tar NTF).",
+    why:"Keeping all 4 matching 13\" Porcupines and pushing them out slightly across the open sage basin (350 → 545 yd, 2.0–3.1 MOA).",
+    slots:[{tid:"T052",dist:350},{tid:"T053",dist:415},{tid:"T054",dist:480},{tid:"T055",dist:545}],
     ideas:[
-      { label:"4× Porcupines 13\" (415–580 yd)", slots:[{tid:"T052",dist:415},{tid:"T053",dist:470},{tid:"T054",dist:525},{tid:"T055",dist:580}] },
-      { label:"Closer Porcupines (360–510 yd)", slots:[{tid:"T052",dist:360},{tid:"T053",dist:410},{tid:"T054",dist:460},{tid:"T055",dist:510}] },
-      { label:"4× REV4 Circles 6–8\" (265–395 yd — shorter)", slots:[{tid:"R4-C6-1",dist:265},{tid:"R4-C7-1",dist:315},{tid:"R4-C75",dist:355},{tid:"R4-C8-1",dist:395}] }
+      { label:"4× Porcupines 13\" (350–545 yd)", slots:[{tid:"T052",dist:350},{tid:"T053",dist:415},{tid:"T054",dist:480},{tid:"T055",dist:545}] },
+      { label:"Push Farther (400–580 yd)", slots:[{tid:"T052",dist:400},{tid:"T053",dist:460},{tid:"T054",dist:520},{tid:"T055",dist:580}] },
+      { label:"4× REV4 Circles 6–8\" (250–400 yd)", slots:[{tid:"R4-C6-1",dist:250},{tid:"R4-C7-1",dist:300},{tid:"R4-C75",dist:350},{tid:"R4-C8-1",dist:400}] }
     ]
   },
   {
     uid:"st03", onx:"stage 3", title:"Dead Juniper Tree", fmt:"2tar2pos", active:true, pinFix:null,
     lat:39.13424, lon:-108.33265,
-    scene:"2 positions off an arched dead twisted juniper tree/log prop.",
-    why:"Natural tree props wobble — keep targets honest. Two Rabbits at 265 & 335 yd (2.2–2.8 MOA) put your rabbits to work without feeling chip-shot easy.",
-    slots:[{tid:"T014",dist:265},{tid:"T015",dist:335},{tid:"",dist:400},{tid:"",dist:400}],
+    scene:"2 positions off an arched dead twisted juniper tree/log prop (~390 yd).",
+    why:"Since all 4 Porcupines stay on S02, your matched Medium Diamonds at 375 & 405 yd (~390 yd, 2.1–2.2 MOA) fit great — or swap in the bigger 16\" Diamonds off a wobbly tree prop.",
+    slots:[{tid:"T029",dist:375},{tid:"T030",dist:405},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Rabbits S (265, 335 yd)", slots:[{tid:"T014",dist:265},{tid:"T015",dist:335}] },
-      { label:"2× Turkeys S (275, 350 yd)", slots:[{tid:"T016",dist:275},{tid:"T017",dist:350}] },
-      { label:"2× Boar 16\" (375, 465 yd — stretch)", slots:[{tid:"T036",dist:375},{tid:"T037",dist:465}] }
+      { label:"2× Diamonds M (375, 405 yd)", slots:[{tid:"T029",dist:375},{tid:"T030",dist:405}] },
+      { label:"2× Diamond 16\" (375, 410 yd — bigger)", slots:[{tid:"T059",dist:375},{tid:"T060",dist:410}] },
+      { label:"2× Rabbits S (350, 390 yd — spicy)", slots:[{tid:"T014",dist:350},{tid:"T015",dist:390}] }
     ]
   },
   {
@@ -357,11 +357,11 @@ const DEFAULT_STAGES = [
     uid:"st05", onx:"stage 5", title:"Prairie Dog Town", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.13312, lon:-108.33320,
     scene:"Low sandstone outcrop among junipers looking out toward brush and talus (note: 4 prairie dogs).",
-    why:"Only Prairie Dog stage in the match (cut from 8 down to 4). Stretched slightly to 235–340 yd (2.0–2.8 MOA) using the 3 Prairie Dogs already out there + 1 more.",
+    why:"Only Prairie Dog stage in the match (4 total). Stretched slightly to 235–340 yd (2.0–2.8 MOA) using the 3 Prairie Dogs already out there + 1 more.",
     slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}],
     ideas:[
       { label:"4× Prairie Dogs #1–#4 (235–340 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}] },
-      { label:"2× Prairie Dogs + 2× Turkeys S (235–350 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T016",dist:310},{tid:"T017",dist:350}] },
+      { label:"2× Prairie Dogs + 2× Rabbits S (235–350 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T014",dist:310},{tid:"T015",dist:350}] },
       { label:"4× REV4 Circles 6–8\" (265–395 yd — 0 PDs)", slots:[{tid:"R4-C6-1",dist:265},{tid:"R4-C7-1",dist:315},{tid:"R4-C75",dist:355},{tid:"R4-C8-1",dist:395}] }
     ]
   },
@@ -380,20 +380,12 @@ const DEFAULT_STAGES = [
     uid:"st07", onx:"s7", title:"Bear in the Rocks", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.13214, lon:-108.33422,
     scene:"4 positions between two large pinyon/junipers shooting into steep rocky talus (~550 yd).",
-    why:"Wider horizontal Walking Bear (M) at 560 yd (2.1 MOA) hits your ~550 yd note cleanly, stays 1-slot for easy rock setup, and handles Cameo crosswind better than the skinny Standing Bear.",
+    why:"Wider horizontal Walking Bear (M) #1 at 560 yd (2.1 MOA) hits your ~550 yd note cleanly, stays 1-slot for easy rock setup, and handles Cameo crosswind better than the skinny Standing Bear.",
     slots:[{tid:"T019",dist:560},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Walking Bear M (560 yd)", slots:[{tid:"T019",dist:560}] },
-      { label:"Deer M (535 yd)", slots:[{tid:"T021",dist:535}] }
+      { label:"Walking Bear M #1 (560 yd)", slots:[{tid:"T019",dist:560}] },
+      { label:"Diamond 16\" (550 yd)", slots:[{tid:"T059",dist:550}] }
     ]
-  },
-  {
-    uid:"st08", onx:"s? (Uhrc)", title:"UHRC Detour (Side Stage?)", fmt:"1tar4pos", active:false, pinFix:null,
-    lat:39.13109, lon:-108.33172,
-    scene:"Rocky juniper hilltop ~270–300 yd OFF the main ridge line, looking straight into late-afternoon sun glare.",
-    why:"Recommended CUT from the 20-stage loop to save a 560-yd out-and-back walk — awesome as your Vortex side stage!",
-    slots:[{tid:"",dist:450},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
-    ideas:[]
   },
   {
     uid:"st09", onx:"s? (4sm@250)", title:"Small Critter Sampler", fmt:"4tar1pos", active:true, pinFix:null,
@@ -403,44 +395,44 @@ const DEFAULT_STAGES = [
     slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}],
     ideas:[
       { label:"Marmot + Squirrel + 2× Ravens (200–285 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
-      { label:"Marmot + Squirrel + Raven + Turkey S (200–295 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T016",dist:295}] },
+      { label:"Marmot + Squirrel + Raven + Turkey S #2 (200–295 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T017",dist:295}] },
       { label:"2× Squirrels + 2× Ravens (205–285 yd)", slots:[{tid:"R4-SQU1",dist:205},{tid:"R4-SQU2",dist:225},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
-      { label:"2× Ravens + 2× Turkeys S (245–330 yd — bigger)", slots:[{tid:"T102",dist:245},{tid:"T103",dist:270},{tid:"T016",dist:300},{tid:"T017",dist:330}] }
+      { label:"2× Rabbits S + 2× Ravens (230–305 yd)", slots:[{tid:"T102",dist:230},{tid:"T103",dist:255},{tid:"T014",dist:280},{tid:"T015",dist:305}] }
     ]
   },
   {
-    uid:"st10", onx:"s9", title:"Skyline Bobcat", fmt:"1tar4pos", active:true, pinFix:null,
+    uid:"st10", onx:"s9", title:"Skyline Walking Bear", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.13024, lon:-108.33631,
-    scene:"4 positions beside a large sandstone boulder shooting up to a sunlit skyline ridge.",
-    why:"High-contrast skyline lets you push your Medium Bobcat cleanly to 460 yd (2.2 MOA) and saves both Large Bobcats for the valley stage (s16).",
-    slots:[{tid:"T024",dist:460},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    scene:"4 positions beside a large sandstone boulder shooting up to a sunlit skyline ridge (~540 yd).",
+    why:"Upgraded to Walking Bear (M) #2 (18×10.9\", 1-slot) for the ~540 yd skyline — gives a solid 2.2 MOA target on the ridge.",
+    slots:[{tid:"T020",dist:540},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Bobcat M (460 yd)", slots:[{tid:"T024",dist:460}] },
-      { label:"Closer Skyline (415 yd)", slots:[{tid:"T024",dist:415}] }
+      { label:"Walking Bear M #2 (540 yd)", slots:[{tid:"T020",dist:540}] },
+      { label:"Diamond 16\" (540 yd)", slots:[{tid:"T059",dist:540}] },
+      { label:"Bobcat M (500 yd — spicier)", slots:[{tid:"T024",dist:500}] }
     ]
   },
   {
-    uid:"st11", onx:"s12 (prone/tri)", title:"Prone & Tripod Flock", fmt:"2tar2pos", active:true, pinFix:null,
+    uid:"st11", onx:"s12 (prone/tri)", title:"Prone & Tripod Boars", fmt:"2tar2pos", active:true, pinFix:null,
     lat:39.12951, lon:-108.33677,
-    scene:"2 positions (prone + tripod) among sagebrush and large tan sandstone boulders.",
-    why:"Flock Cameras have a skinny pole and awkward cutouts despite their 16\" bounding box — pulling them into 300 & 350 yd off steady prone/tripod makes them a super fun, fair crowd-favorite stage.",
-    slots:[{tid:"T031",dist:300},{tid:"T032",dist:350},{tid:"",dist:400},{tid:"",dist:400}],
+    scene:"2 positions (prone + tripod) among sagebrush and large tan sandstone boulders — 2 targets NTF.",
+    why:"Running both 16\" Boars near-to-far (385 & 485 yd, 2.1–2.7 MOA) frees your 2× Flock Cameras to hide throughout the match as a side stage while keeping all 4× 18\" Boars on S14.",
+    slots:[{tid:"T036",dist:385},{tid:"T037",dist:485},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Flock Cameras (300, 350 yd)", slots:[{tid:"T031",dist:300},{tid:"T032",dist:350}] },
-      { label:"Closer Flock (280, 325 yd)", slots:[{tid:"T031",dist:280},{tid:"T032",dist:325}] },
-      { label:"2× Boar 16\" (390, 485 yd — stretch)", slots:[{tid:"T036",dist:390},{tid:"T037",dist:485}] }
+      { label:"2× Boar 16\" NTF (385, 485 yd)", slots:[{tid:"T036",dist:385},{tid:"T037",dist:485}] },
+      { label:"Closer Boars (340, 440 yd)", slots:[{tid:"T036",dist:340},{tid:"T037",dist:440}] }
     ]
   },
   {
-    uid:"st12", onx:"s12 (Mover)", title:"Running Coyote Mover", fmt:"1tar4pos", active:true, pinFix:null,
+    uid:"st12", onx:"s12 (Mover)", title:"Running Bison Mover", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.12928, lon:-108.33709,
     scene:"4 positions on a boulder-strewn rocky bench shooting a moving target across the sage valley.",
-    why:"Single-slot Coyote 18\" at 350 yd is wide horizontally (forgives lead error!) and feels 100% authentic on a mover track.",
-    slots:[{tid:"T046",dist:350},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    why:"Single-slot 16\" Bison #1 (16×11.3\") at 350 yd gives a chunky, forgiving profile on the mover. (Heads-up: leaves only 1× Bison 16\" for S17 — swap Mover to Coyote M / Diamond 16\" if you want both Bison 16\" on S17.)",
+    slots:[{tid:"T033",dist:350},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"New Coyote 18\" (350 yd)", slots:[{tid:"T046",dist:350}] },
-      { label:"Existing Coyote M (335 yd — lighter)", slots:[{tid:"T005",dist:335}] },
-      { label:"Running Boar 16\" (340 yd)", slots:[{tid:"T036",dist:340}] }
+      { label:"Bison 16\" #1 (350 yd)", slots:[{tid:"T033",dist:350}] },
+      { label:"Coyote M (340 yd — frees Bison for S17)", slots:[{tid:"T005",dist:340}] },
+      { label:"Diamond 16\" (350 yd — frees Bison for S17)", slots:[{tid:"T059",dist:350}] }
     ]
   },
   {
@@ -455,33 +447,33 @@ const DEFAULT_STAGES = [
     ]
   },
   {
-    uid:"st14", onx:"s14", title:"Hitching Post Barricade", fmt:"1tar4pos", active:true, pinFix:null,
+    uid:"st14", onx:"s14", title:"Hitching Post Deer", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.12885, lon:-108.33792,
     scene:"Near Lower Parking Lot; 4 positions off a hitching post prop.",
-    why:"Full 12×12\" Square at 515 yd is still a generous 2.5 MOA off a barricade — rewards steady positional work without timing squads out.",
-    slots:[{tid:"T056",dist:515},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    why:"Switched from Square 12\" to your Medium Deer (18×12.9\") at 475 yd (2.4 MOA) — realistic hunting silhouette off the hitching post.",
+    slots:[{tid:"T021",dist:475},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Square 12\" (515 yd)", slots:[{tid:"T056",dist:515}] },
-      { label:"Closer Square (450 yd)", slots:[{tid:"T056",dist:450}] },
-      { label:"Deer M (465 yd)", slots:[{tid:"T021",dist:465}] }
+      { label:"Deer M (475 yd)", slots:[{tid:"T021",dist:475}] },
+      { label:"Closer Deer M (430 yd)", slots:[{tid:"T021",dist:430}] },
+      { label:"Rabbit 12\" (385 yd)", slots:[{tid:"T049",dist:385}] }
     ]
   },
   {
     uid:"st15", onx:"s15", title:"Boar Herd Up the Draw", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.12864, lon:-108.33816,
     scene:"1 position on golden sandstone boulders next to a juniper, 4 targets near-to-far up the rocky draw.",
-    why:"Upgraded to all four matching 18\" Boars stepping 430 → 625 yd (1.9–2.7 MOA) — pushes a whole 4-target stage cleanly into mid/mid-long territory.",
+    why:"All four matching 18\" Boars stepping 430 → 625 yd (1.9–2.7 MOA) up the rocky draw.",
     slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}],
     ideas:[
       { label:"4× Boar 18\" (430–625 yd)", slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}] },
-      { label:"2× Boar 16\" + 2× Boar 18\" (350–560 yd — closer)", slots:[{tid:"T036",dist:350},{tid:"T037",dist:420},{tid:"T038",dist:490},{tid:"T039",dist:560}] }
+      { label:"Closer Boars 18\" (380–560 yd)", slots:[{tid:"T038",dist:380},{tid:"T039",dist:440},{tid:"T040",dist:500},{tid:"T101",dist:560}] }
     ]
   },
   {
     uid:"st16", onx:"s16", title:"Valley Bobcats", fmt:"2tar2pos", active:true, pinFix:null,
     lat:39.12846, lon:-108.33902,
     scene:"Near Upper Parking Lot; rocky juniper outcrop overlooking a wide sage/juniper valley (old coyote/circles spot).",
-    why:"Large Bobcats (22\" wide) were way too close at 450 yd — pushing them to 535 & 660 yd (2.1–2.6 MOA) uses the full valley properly.",
+    why:"Large Bobcats (22\" wide) stretched across the valley to 535 & 660 yd (2.1–2.6 MOA).",
     slots:[{tid:"T025",dist:535},{tid:"T026",dist:660},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"2× Bobcats L (535, 660 yd)", slots:[{tid:"T025",dist:535},{tid:"T026",dist:660}] },
@@ -492,65 +484,74 @@ const DEFAULT_STAGES = [
     uid:"st17", onx:"s18", title:"Boulder Pile Wolves", fmt:"2tar2pos", active:true, pinFix:null,
     lat:39.12848, lon:-108.33930,
     scene:"2 positions behind a great pile of weathered tan sandstone boulders (note: only 27 yd from s16).",
-    why:"Tall 17.8\" Howling Wolves stand out clearly at 500 & 610 yd (2.0–2.4 MOA) — or swap with s21 (400ish) below if you want more room from s16.",
+    why:"Tall 17.8\" Howling Wolves stand out clearly at 500 & 610 yd (2.0–2.4 MOA) — or swap with Dead Snag 400 below if you want more room from S15.",
     slots:[{tid:"T041",dist:500},{tid:"T042",dist:610},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"2× Howling Wolves (500, 610 yd)", slots:[{tid:"T041",dist:500},{tid:"T042",dist:610}] },
       { label:"Closer Wolves (455, 560 yd)", slots:[{tid:"T041",dist:455},{tid:"T042",dist:560}] },
-      { label:"2× Boar 16\" (425, 515 yd)", slots:[{tid:"T036",dist:425},{tid:"T037",dist:515}] }
+      { label:"2× Diamond 16\" (465, 575 yd)", slots:[{tid:"T059",dist:465},{tid:"T060",dist:575}] }
     ]
   },
   {
-    uid:"st18", onx:"s19", title:"Diamonds Indexing", fmt:"2tar2pos", active:true, pinFix:null,
+    uid:"st18", onx:"s19", title:"Diamonds Indexing (Dropped)", fmt:"2tar2pos", active:false, pinFix:null,
     lat:39.12781, lon:-108.34084,
-    scene:"Gravelly sage bench built for quick side-to-side movement and fast target indexing (~470 yd).",
-    why:"Upgraded from the smaller existing Diamonds to your new 16\" Diamonds at 450 & 490 yd (~470 yd, 2.5–2.7 MOA) — keeps the pure-diamonds indexing theme at a fair size for 470 yd.",
-    slots:[{tid:"T059",dist:450},{tid:"T060",dist:490},{tid:"",dist:400},{tid:"",dist:400}],
-    ideas:[
-      { label:"New 16\" Diamonds (450, 490 yd)", slots:[{tid:"T059",dist:450},{tid:"T060",dist:490}] },
-      { label:"2× Boar 16\" (450, 490 yd — animal alt)", slots:[{tid:"T036",dist:450},{tid:"T037",dist:490}] },
-      { label:"Existing Diamonds M (450, 490 yd — spicy 1.8 MOA)", slots:[{tid:"T029",dist:450},{tid:"T030",dist:490}] }
-    ]
+    scene:"Gravelly sage bench (~470 yd) — dropped so we can keep UHRC as Stage 20 on the walk back down.",
+    why:"Cut from the 20-stage match so squads hit UHRC (S20) on their return walk from the top back to S01.",
+    slots:[{tid:"",dist:450},{tid:"",dist:490},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[]
   },
   {
-    uid:"st19", onx:"s21 (coyotes)", title:"Coyote Draw", fmt:"4tar1pos", active:true, pinFix:null,
+    uid:"st19", onx:"s21 (draw)", title:"Big Game Draw", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.12780, lon:-108.34122,
-    scene:"1 position on a dirt bench between two junipers, 4 coyotes near-to-far up the draw (where bears are).",
-    why:"Swapped out the small Coyote for 3× Medium Coyotes + your new 18\" Coyote stepping 400 → 595 yd (1.8–2.5 MOA) — pure western coyote hunting.",
-    slots:[{tid:"T002",dist:400},{tid:"T003",dist:465},{tid:"T004",dist:530},{tid:"T045",dist:595}],
+    scene:"1 position on a dirt bench between two junipers, 4 big targets near-to-far up the draw (swapped from Western Skyline).",
+    why:"Swapped your big targets into the deeper draw (475–725 yd, 2.1–2.4 MOA). Note: you only own 2× Bison 16\" total and T033 is on S11 Mover, so Square 12\" (T056) fills slot #2 alongside Bison 16\" #2 + 2× Deer L (swap Mover off T033 if you want 2× Bison 16\" here!).",
+    slots:[{tid:"T034",dist:475},{tid:"T056",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}],
     ideas:[
-      { label:"3× Coyote M + 18\" Coyote (400–595 yd)", slots:[{tid:"T002",dist:400},{tid:"T003",dist:465},{tid:"T004",dist:530},{tid:"T045",dist:595}] },
-      { label:"S → M → M → 18\" Coyotes (300–550 yd — closer)", slots:[{tid:"T001",dist:300},{tid:"T002",dist:385},{tid:"T003",dist:470},{tid:"T045",dist:550}] }
+      { label:"Bison 16\" + Square 12\" + 2× Deer L (475–725 yd)", slots:[{tid:"T034",dist:475},{tid:"T056",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
+      { label:"Bison 16\" + Diamond 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T034",dist:475},{tid:"T059",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
+      { label:"2× Diamond 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T059",dist:475},{tid:"T060",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] }
     ]
   },
   {
     uid:"st20", onx:"s21 (400ish)", title:"Dead Snag 400 (Backup)", fmt:"2tar2pos", active:false, pinFix:null,
     lat:39.12785, lon:-108.34150,
-    scene:"Dead juniper snag with blue ground marker (~400 yd) — sits 27 yd from S18 Coyotes and 33 yd from S19 Skyline.",
-    why:"Recommended CUT to avoid crowding between S18 Coyotes and S19 Skyline. Prefer this over S16? Use the 1-click swap button.",
+    scene:"Dead juniper snag with blue ground marker (~400 yd) — sits 27 yd from S17 Draw and 33 yd from S18 Skyline.",
+    why:"Recommended CUT to avoid crowding between S17 Big Game Draw and S18 Western Skyline. Prefer this over S16? Use the 1-click swap button.",
     slots:[{tid:"",dist:385},{tid:"",dist:440},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[]
   },
   {
-    uid:"st22", onx:"s23", title:"Western Skyline", fmt:"4tar1pos", active:true, pinFix:null,
+    uid:"st22", onx:"s23", title:"Western Skyline Coyotes", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.12782, lon:-108.34185,
-    scene:"4 targets skylined along the grassy ridge/rimrock (watch afternoon sun glare on left).",
-    why:"Putting your big 16\" Bisons + Large Deer on the grassy skyline steps cleanly from 475 to 725 yd (2.1–2.4 MOA) right before the final Bison spread.",
-    slots:[{tid:"T033",dist:475},{tid:"T034",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}],
+    scene:"4 targets skylined along the grassy ridge/rimrock (max ~475–500 yd; watch afternoon sun glare on left).",
+    why:"Swapped all 4 Coyotes (2× Medium + 2× 18\") onto the grassy skyline at 355–490 yd (2.2–2.9 MOA) — fits the 475–500 yd max cleanly!",
+    slots:[{tid:"T002",dist:355},{tid:"T003",dist:400},{tid:"T045",dist:445},{tid:"T046",dist:490}],
     ideas:[
-      { label:"2× Bison 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T033",dist:475},{tid:"T034",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
-      { label:"Closer Skyline (430–660 yd)", slots:[{tid:"T033",dist:430},{tid:"T034",dist:500},{tid:"T022",dist:575},{tid:"T023",dist:660}] }
+      { label:"2× Coyote M + 2× Coyote 18\" (355–490 yd)", slots:[{tid:"T002",dist:355},{tid:"T003",dist:400},{tid:"T045",dist:445},{tid:"T046",dist:490}] },
+      { label:"4× Existing Coyote M (350–485 yd)", slots:[{tid:"T002",dist:350},{tid:"T003",dist:395},{tid:"T004",dist:440},{tid:"T005",dist:485}] }
     ]
   },
   {
     uid:"st21", onx:"s22", title:"620-Yard Bison Spread", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.12731, lon:-108.34179,
-    scene:"Final stage: 4 spread-out natural positions on the SW rocky outcrop shooting across to rimrock (~615 yd).",
-    why:"Your 24\" Bison (263 in², 3-slot) is tailor-made for 'Big-ish target at 615 from 4 spread-out positions' — awesome closer at the SW end of the ridge.",
+    scene:"Top of the ridge: 4 spread-out natural positions on the SW rocky outcrop shooting across to rimrock (~615 yd).",
+    why:"Your 24\" Bison (263 in², 3-slot) is tailor-made for 'Big-ish target at 615 from 4 spread-out positions' right before squads walk back down to S20 UHRC.",
     slots:[{tid:"T035",dist:620},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Bison 24\" (620 yd)", slots:[{tid:"T035",dist:620}] },
       { label:"Stretch Bison (680 yd)", slots:[{tid:"T035",dist:680}] }
+    ]
+  },
+  {
+    uid:"st08", onx:"s? (Uhrc)", title:"UHRC Return", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.13109, lon:-108.33172,
+    scene:"Rocky juniper hilltop off the east side of the ridge — kept as Stage 20 so squads hit it on their way back down from the top to Stage 1.",
+    why:"Turkey (S) at ~325 yd (2.5 MOA) gives a fun, unique closing target on the return loop — or click to swap in Rabbit 12\" (385 yd) or Bobcat M (440 yd) if the shot runs deeper.",
+    slots:[{tid:"T016",dist:325},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    ideas:[
+      { label:"Turkey S (325 yd)", slots:[{tid:"T016",dist:325}] },
+      { label:"Rabbit 12\" (385 yd)", slots:[{tid:"T049",dist:385}] },
+      { label:"Bobcat M (440 yd)", slots:[{tid:"T024",dist:440}] }
     ]
   }
 ];
@@ -563,7 +564,7 @@ const PARKING = [
 // ============================================================
 // 4. STATE & HELPERS
 // ============================================================
-const STORAGE_KEY = "cameo_nrl_simple_v9";
+const STORAGE_KEY = "cameo_nrl_simple_v10";
 let stages = loadState();
 let currentTab = "stages";
 let stageFilter = "active";
@@ -699,7 +700,7 @@ function renderSummary() {
         <span class="px-2 py-0.5 rounded-full fmt-brown">${c["2tar2pos"]} × 2tar2pos</span>
         <span class="px-2 py-0.5 rounded-full fmt-green">${c["4tar1pos"]} × 4tar1pos</span>
       </span>
-      <span class="font-mono text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${dists.length}</strong> / 73 match targets used (${73 - dists.length} spares)</span>
+      <span class="font-mono text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${dists.length}</strong> / 71 match targets used (${71 - dists.length} spares)</span>
       <span class="font-mono text-[var(--muted-foreground)]">Avg <strong class="text-[var(--foreground)]">${avg} yd</strong> (${minD}–${maxD} yd)</span>
     </div>
 
@@ -718,7 +719,7 @@ function renderSummary() {
           <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#f59e0b"></span>500–649: <strong>${bMLong}</strong></span>
           <span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:#ef4444"></span>650+: <strong>${bLong}</strong></span>
         </div>
-        <span>${heavy} heavy 3-slot targets · 3 truing bars on zero range</span>
+        <span>${heavy} heavy 3-slot targets · 2 hidden Flock Cameras (side stage) · 3 truing bars on zero range</span>
       </div>
     </div>
   `;
@@ -1019,7 +1020,7 @@ function renderBank() {
   const rows = TARGET_BANK.filter(t => {
     const used = assignments.has(t.id);
     if (bankFilter === "used" && !used) return false;
-    if (bankFilter === "spare" && (used || t.truing || t.skip)) return false;
+    if (bankFilter === "spare" && (used || t.truing || t.skip || t.side)) return false;
     if (bankFilter === "rev4" && !t.rev4) return false;
     if (bankFilter === "heavy" && t.slots !== 3) return false;
     if (q && !(t.id + " " + t.name + " " + t.type).toLowerCase().includes(q)) return false;
@@ -1040,6 +1041,7 @@ function renderBank() {
       <td class="py-2 px-2.5 font-mono">${t.band} yd</td>
       <td class="py-2 px-2.5 font-mono">
         ${t.truing ? `<span class="px-2 py-0.5 rounded-full tag-muted">Zero Range</span>`
+          : t.side ? `<span class="px-2 py-0.5 rounded-full tag-rev4">Hidden Side Stage</span>`
           : t.skip ? `<span class="px-2 py-0.5 rounded-full tag-hard">Excluded (Too Small)</span>`
           : a ? `<span class="px-2 py-0.5 rounded-full tag-good">Stg ${a.stageNum} · ${a.dist} yd</span>`
           : `<span class="text-[var(--muted-foreground)]">Spare</span>`}
