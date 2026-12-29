@@ -52,7 +52,7 @@
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight">Cameo NRL Hunter — 20-Stage Plan</h1>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            20 stages · <strong>Western NRL Hunter stretch (~490 yd avg)</strong> · Real REV4 Pacific Steel DXF &amp; Targetsmith silhouettes
+            20 stages · <strong>Synced with your 20 onX firing lines &amp; compass headings</strong> · Real REV4 Pacific Steel DXF &amp; Targetsmith silhouettes
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -134,11 +134,13 @@
 
     <!-- TAB 3: TARGET INVENTORY & SCALE WALL -->
     <section id="panel-bank" class="hidden space-y-3">
+      <div id="bank-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold">True Inch-Scale Silhouettes</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Every target shape drawn at the same physical scale. Includes the 6 extra REV4 small animals from your Nov 11 email (Raccoon, Squirrel, Marmot).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Every target shape drawn at the same physical scale with live used / spare counts.</p>
           </div>
         </div>
         <div id="scale-wall" class="flex flex-wrap items-end gap-2.5 p-3 rounded-xl border border-[var(--border)] bg-[#faf9f6]"></div>
@@ -149,27 +151,14 @@
           <div class="flex flex-wrap items-center gap-1.5" id="bank-filters">
             <button data-bf="all" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">All (78)</button>
             <button data-bf="used" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">In Match</button>
-            <button data-bf="spare" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Spares</button>
+            <button data-bf="spare" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Spares Only</button>
+            <button data-bf="special" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">Side / Zero / Cut</button>
             <button data-bf="rev4" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">REV4 Added (12)</button>
             <button data-bf="heavy" class="bf-btn text-xs px-3 py-1 rounded-full border font-medium cursor-pointer">3-Slot Large (7)</button>
           </div>
-          <input id="bank-search" type="text" placeholder="Filter by animal or ID..." class="text-xs px-3 py-1.5 rounded-lg w-full sm:w-52" />
+          <input id="bank-search" type="text" placeholder="Filter by animal, stage, or ID..." class="text-xs px-3 py-1.5 rounded-lg w-full sm:w-56" />
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="py-2 px-2.5 font-semibold">Shape</th>
-                <th class="py-2 px-2.5 font-semibold">Target</th>
-                <th class="py-2 px-2.5 font-semibold">Size (in)</th>
-                <th class="py-2 px-2.5 font-semibold">Slots</th>
-                <th class="py-2 px-2.5 font-semibold">Sweet Spot</th>
-                <th class="py-2 px-2.5 font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody id="bank-tbody" class="divide-y divide-[var(--border)]"></tbody>
-          </table>
-        </div>
+        <div id="bank-sections" class="space-y-4"></div>
       </div>
     </section>
 
@@ -308,103 +297,103 @@ const TARGET_BY_ID = Object.fromEntries(TARGET_BANK.map(t => [t.id, t]));
 const DEFAULT_STAGES = [
   {
     uid:"st01", onx:"Stage 1", title:"Ridge Opener", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.13493, lon:-108.33169,
-    scene:"Opening 4-position stage on the NE ridge.",
-    why:"Standing Bear is tall (easy to spot) but narrow across the torso (~7–8\" wide), so keeping it at 385 yd keeps wind fair on Stage 1.",
+    lat:39.13493, lon:-108.33169, endLat:39.13744, endLon:-108.33420, hdg:"322° NW", lineYd:386,
+    scene:"Opening 4-position stage on the NE ridge shooting NW (322°).",
+    why:"Standing Bear is tall (easy to spot) but narrow (~7–8\" torso), so your 386 yd line (385 yd target, 2.1 MOA) keeps wind fair on Stage 1.",
     slots:[{tid:"T028",dist:385},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Standing Bear (385 yd — wind-safe)", slots:[{tid:"T028",dist:385}] },
-      { label:"Square 12\" (500 yd — bigger)", slots:[{tid:"T056",dist:500}] },
-      { label:"Walking Bear M #2 (510 yd — push opener)", slots:[{tid:"T020",dist:510}] }
+      { label:"Square 12\" (385 yd — generous opener)", slots:[{tid:"T056",dist:385}] },
+      { label:"Walking Bear M #2 (425 yd)", slots:[{tid:"T020",dist:425}] }
     ]
   },
   {
     uid:"st02", onx:"stage 2", title:"Open Sage Porcupines", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.13450, lon:-108.33237,
-    scene:"Gravelly juniper ridge looking out across open sagebrush toward the banded cliffs (1 pos, 4 tar NTF).",
-    why:"Keeping all 4 matching 13\" Porcupines and pushing them out slightly across the open sage basin (350 → 545 yd, 2.0–3.1 MOA).",
-    slots:[{tid:"T052",dist:350},{tid:"T053",dist:415},{tid:"T054",dist:480},{tid:"T055",dist:545}],
+    lat:39.13450, lon:-108.33237, endLat:39.13395, endLon:-108.33700, hdg:"261° W", lineYd:441,
+    scene:"Gravelly juniper ridge shooting due West (261°) across open sagebrush — 4 targets NTF up to your 441 yd line.",
+    why:"All 4 matching 13\" Porcupines stepped cleanly near-to-far from 290 to 440 yd (2.4–3.7 MOA) along your 261° W line.",
+    slots:[{tid:"T052",dist:290},{tid:"T053",dist:340},{tid:"T054",dist:390},{tid:"T055",dist:440}],
     ideas:[
-      { label:"4× Porcupines 13\" (350–545 yd)", slots:[{tid:"T052",dist:350},{tid:"T053",dist:415},{tid:"T054",dist:480},{tid:"T055",dist:545}] },
-      { label:"Push Farther (400–580 yd)", slots:[{tid:"T052",dist:400},{tid:"T053",dist:460},{tid:"T054",dist:520},{tid:"T055",dist:580}] },
+      { label:"4× Porcupines 13\" (290–440 yd)", slots:[{tid:"T052",dist:290},{tid:"T053",dist:340},{tid:"T054",dist:390},{tid:"T055",dist:440}] },
+      { label:"Push Farther (350–500 yd)", slots:[{tid:"T052",dist:350},{tid:"T053",dist:400},{tid:"T054",dist:450},{tid:"T055",dist:500}] },
       { label:"4× REV4 Circles 6–8\" (250–400 yd)", slots:[{tid:"R4-C6-1",dist:250},{tid:"R4-C7-1",dist:300},{tid:"R4-C75",dist:350},{tid:"R4-C8-1",dist:400}] }
     ]
   },
   {
     uid:"st03", onx:"stage 3", title:"Dead Juniper Tree", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.13424, lon:-108.33265,
-    scene:"2 positions off an arched dead twisted juniper tree/log prop (~390 yd).",
-    why:"Since all 4 Porcupines stay on S02, your matched Medium Diamonds at 375 & 405 yd (~390 yd, 2.1–2.2 MOA) fit great — or swap in the bigger 16\" Diamonds off a wobbly tree prop.",
-    slots:[{tid:"T029",dist:375},{tid:"T030",dist:405},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.13424, lon:-108.33265, endLat:39.13525, endLon:-108.33564, hdg:"294° WNW", lineYd:308,
+    scene:"2 positions off an arched dead twisted juniper tree/log prop shooting WNW (294°) out to ~308 yd.",
+    why:"Your 308 yd line keeps wobbly tree shots super fair! Matched Medium Diamonds at 275 & 310 yd (2.7–3.1 MOA) — or click to drop your 2× Rabbits S right back in at 265 & 310 yd!",
+    slots:[{tid:"T029",dist:275},{tid:"T030",dist:310},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Diamonds M (375, 405 yd)", slots:[{tid:"T029",dist:375},{tid:"T030",dist:405}] },
-      { label:"2× Diamond 16\" (375, 410 yd — bigger)", slots:[{tid:"T059",dist:375},{tid:"T060",dist:410}] },
-      { label:"2× Rabbits S (350, 390 yd — spicy)", slots:[{tid:"T014",dist:350},{tid:"T015",dist:390}] }
+      { label:"2× Diamonds M (275, 310 yd)", slots:[{tid:"T029",dist:275},{tid:"T030",dist:310}] },
+      { label:"2× Rabbits S (265, 310 yd — uses Rabbits!)", slots:[{tid:"T014",dist:265},{tid:"T015",dist:310}] },
+      { label:"2× Diamond 16\" (300, 350 yd — bigger)", slots:[{tid:"T059",dist:300},{tid:"T060",dist:350}] }
     ]
   },
   {
     uid:"st04", onx:"stage 4", title:"Long Valley", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.13396, lon:-108.33289,
-    scene:"Open sagebrush slope looking across a wide draw to sunlit badland ridges and cliffs (long).",
-    why:"Your early long-range test. Stretching the 36\" Mountain Lions to 765 & 890 yd (2.1–2.4 MOA) makes the Long Valley note earn its name while 36\" width still forgives crosswind.",
-    slots:[{tid:"T047",dist:765},{tid:"T048",dist:890},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.13396, lon:-108.33289, endLat:39.14008, endLon:-108.33598, hdg:"339° NNW", lineYd:799,
+    scene:"Open sagebrush slope shooting NNW (339°) across the wide draw to sunlit badland ridges (~799 yd line).",
+    why:"Your early long-range test. 36\" Mountain Lions (3-slot) at 715 & 800 yd (2.3–2.6 MOA) match your 799 yd line while 36\" width forgives crosswind.",
+    slots:[{tid:"T047",dist:715},{tid:"T048",dist:800},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Mountain Lions 36\" (765, 890 yd)", slots:[{tid:"T047",dist:765},{tid:"T048",dist:890}] },
-      { label:"Closer Lions (710, 830 yd)", slots:[{tid:"T047",dist:710},{tid:"T048",dist:830}] }
+      { label:"2× Mountain Lions 36\" (715, 800 yd)", slots:[{tid:"T047",dist:715},{tid:"T048",dist:800}] },
+      { label:"Stretch Lions (765, 890 yd)", slots:[{tid:"T047",dist:765},{tid:"T048",dist:890}] }
     ]
   },
   {
     uid:"st05", onx:"stage 5", title:"Prairie Dog Town", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.13312, lon:-108.33320,
-    scene:"Low sandstone outcrop among junipers looking out toward brush and talus (note: 4 prairie dogs).",
-    why:"Only Prairie Dog stage in the match (4 total). Stretched slightly to 235–340 yd (2.0–2.8 MOA) using the 3 Prairie Dogs already out there + 1 more.",
-    slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}],
+    lat:39.13312, lon:-108.33320, endLat:39.13535, endLon:-108.33494, hdg:"329° NNW", lineYd:317,
+    scene:"Low sandstone outcrop among junipers shooting NNW (329°) toward brush & talus (~317 yd line).",
+    why:"Only Prairie Dog stage in the match (4 total). Stepped cleanly from 215 to 320 yd (2.1–3.1 MOA) right along your 317 yd line using the 3 already on site + 1 more.",
+    slots:[{tid:"T006",dist:215},{tid:"T007",dist:250},{tid:"T008",dist:285},{tid:"T009",dist:320}],
     ideas:[
-      { label:"4× Prairie Dogs #1–#4 (235–340 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T008",dist:305},{tid:"T009",dist:340}] },
-      { label:"2× Prairie Dogs + 2× Rabbits S (235–350 yd)", slots:[{tid:"T006",dist:235},{tid:"T007",dist:270},{tid:"T014",dist:310},{tid:"T015",dist:350}] },
-      { label:"4× REV4 Circles 6–8\" (265–395 yd — 0 PDs)", slots:[{tid:"R4-C6-1",dist:265},{tid:"R4-C7-1",dist:315},{tid:"R4-C75",dist:355},{tid:"R4-C8-1",dist:395}] }
+      { label:"4× Prairie Dogs #1–#4 (215–320 yd)", slots:[{tid:"T006",dist:215},{tid:"T007",dist:250},{tid:"T008",dist:285},{tid:"T009",dist:320}] },
+      { label:"2× Prairie Dogs + 2× Rabbits S (215–320 yd)", slots:[{tid:"T006",dist:215},{tid:"T007",dist:250},{tid:"T014",dist:285},{tid:"T015",dist:320}] },
+      { label:"4× REV4 Circles 6–8\" (220–320 yd — 0 PDs)", slots:[{tid:"R4-C6-1",dist:220},{tid:"R4-C7-1",dist:255},{tid:"R4-C75",dist:285},{tid:"R4-C8-1",dist:320}] }
     ]
   },
   {
     uid:"st06", onx:"s 6", title:"Hilltop Pasture", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.13263, lon:-108.33360,
-    scene:"Sandy hilltop clearing framed between two junipers with a wide overlook across the valley.",
-    why:"Your 24\" Moo Cow & Bull Cow pair (both 3-slot, ~230 in²) can easily handle 640 & 760 yd (2.2–2.6 MOA) from this open hilltop overlook — adding another true long-mid test.",
-    slots:[{tid:"T050",dist:640},{tid:"T051",dist:760},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.13263, lon:-108.33360, endLat:39.13393, endLon:-108.33972, hdg:"285° WNW", lineYd:598,
+    scene:"Sandy hilltop clearing framed between two junipers shooting WNW (285°) across the valley (~598 yd line).",
+    why:"Your 24\" Moo Cow & Bull Cow pair (both 3-slot, ~230 in²) at 540 & 600 yd (2.8–3.0 MOA) match your 598 yd line cleanly — or push them past 650 yd if terrain opens up.",
+    slots:[{tid:"T050",dist:540},{tid:"T051",dist:600},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Moo Cow + Bull Cow 24\" (640, 760 yd)", slots:[{tid:"T050",dist:640},{tid:"T051",dist:760}] },
-      { label:"Closer Cattle (590, 700 yd)", slots:[{tid:"T050",dist:590},{tid:"T051",dist:700}] }
+      { label:"Moo Cow + Bull Cow 24\" (540, 600 yd)", slots:[{tid:"T050",dist:540},{tid:"T051",dist:600}] },
+      { label:"Stretch Cattle (640, 760 yd)", slots:[{tid:"T050",dist:640},{tid:"T051",dist:760}] }
     ]
   },
   {
     uid:"st07", onx:"s7", title:"Bear in the Rocks", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.13214, lon:-108.33422,
-    scene:"4 positions between two large pinyon/junipers shooting into steep rocky talus (~550 yd).",
-    why:"Wider horizontal Walking Bear (M) #1 at 560 yd (2.1 MOA) hits your ~550 yd note cleanly, stays 1-slot for easy rock setup, and handles Cameo crosswind better than the skinny Standing Bear.",
-    slots:[{tid:"T019",dist:560},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.13214, lon:-108.33422, endLat:39.13630, endLon:-108.33664, hdg:"336° NNW", lineYd:555,
+    scene:"4 positions between two large pinyon/junipers shooting NNW (336°) into steep rocky talus (555 yd line).",
+    why:"Wider horizontal Walking Bear (M) #1 at 555 yd (2.2 MOA) sits dead-on your 555 yd line, stays 1-slot for easy rock setup, and handles Cameo crosswind well.",
+    slots:[{tid:"T019",dist:555},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Walking Bear M #1 (560 yd)", slots:[{tid:"T019",dist:560}] },
-      { label:"Diamond 16\" (550 yd)", slots:[{tid:"T059",dist:550}] }
+      { label:"Walking Bear M #1 (555 yd)", slots:[{tid:"T019",dist:555}] },
+      { label:"Diamond 16\" (555 yd)", slots:[{tid:"T059",dist:555}] }
     ]
   },
   {
     uid:"st09", onx:"s? (4sm@250)", title:"Small Critter Sampler", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.13118, lon:-108.33486,
-    scene:"Open grassy/sage flat shooting toward scattered junipers and a rocky hillside around 200–285 yd.",
-    why:"Skipped the tiny 4\"-tall Raccoon — runs Marmot (200), Squirrel (220), and both Ravens (255, 285 yd) right around 250 yd at a fair 2.2–2.5 MOA, while cutting Prairie Dogs in half.",
+    lat:39.13118, lon:-108.33486, endLat:39.12884, endLon:-108.33467, hdg:"176° S", lineYd:285,
+    scene:"Open grassy/sage flat shooting due South (176°) toward scattered junipers & hillside (285 yd line).",
+    why:"Runs Marmot (200), Squirrel (220), and both Ravens (255, 285 yd) right along your 176° S line at a fair 2.2–2.5 MOA, skipping the tiny 4\" Raccoon.",
     slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}],
     ideas:[
       { label:"Marmot + Squirrel + 2× Ravens (200–285 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
-      { label:"Marmot + Squirrel + Raven + Rabbit 12\" (200–330 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T049",dist:330}] },
+      { label:"Marmot + Squirrel + Raven + Rabbit 12\" (200–285 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T049",dist:285}] },
       { label:"2× Squirrels + 2× Ravens (205–285 yd)", slots:[{tid:"R4-SQU1",dist:205},{tid:"R4-SQU2",dist:225},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
-      { label:"2× Rabbits S + 2× Ravens (230–305 yd)", slots:[{tid:"T102",dist:230},{tid:"T103",dist:255},{tid:"T014",dist:280},{tid:"T015",dist:305}] }
+      { label:"2× Rabbits S + 2× Ravens (215–285 yd)", slots:[{tid:"T102",dist:215},{tid:"T103",dist:240},{tid:"T014",dist:260},{tid:"T015",dist:285}] }
     ]
   },
   {
     uid:"st10", onx:"s9", title:"Skyline Bobcat", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.13024, lon:-108.33631,
-    scene:"4 positions beside a large sandstone boulder shooting up to a sunlit skyline ridge (~540 yd).",
-    why:"Large Bobcat #1 (22×13.9\") on the ~540 yd skyline gives a generous 2.6 MOA silhouette while keeping your original Skyline Bobcat concept!",
+    lat:39.13024, lon:-108.33631, endLat:39.13109, endLon:-108.34194, hdg:"281° W", lineYd:542,
+    scene:"4 positions beside a large sandstone boulder shooting West (281°) up to a sunlit skyline ridge (542 yd line).",
+    why:"Large Bobcat #1 (22×13.9\") sits dead-on your 542 yd line (540 yd, 2.6 MOA) while keeping your original Skyline Bobcat concept!",
     slots:[{tid:"T025",dist:540},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Bobcat L #1 (540 yd)", slots:[{tid:"T025",dist:540}] },
@@ -414,43 +403,43 @@ const DEFAULT_STAGES = [
   },
   {
     uid:"st11", onx:"s12 (prone/tri)", title:"Prone & Tripod Boars", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.12951, lon:-108.33677,
-    scene:"2 positions (prone + tripod) among sagebrush and large tan sandstone boulders — 2 targets NTF.",
-    why:"Running both 16\" Boars near-to-far (385 & 485 yd, 2.1–2.7 MOA) frees your 2× Flock Cameras to hide throughout the match as a side stage while keeping all 4× 18\" Boars on S14.",
-    slots:[{tid:"T036",dist:385},{tid:"T037",dist:485},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.12951, lon:-108.33677, endLat:39.13222, endLon:-108.33904, hdg:"327° NNW", lineYd:393,
+    scene:"2 positions (prone + tripod) among sagebrush & sandstone boulders shooting NNW (327°) out to ~393 yd.",
+    why:"Both 16\" Boars near-to-far at 325 & 395 yd (2.6–3.2 MOA) match your 393 yd line while Flock Cameras hide throughout the match as a side stage.",
+    slots:[{tid:"T036",dist:325},{tid:"T037",dist:395},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Boar 16\" NTF (385, 485 yd)", slots:[{tid:"T036",dist:385},{tid:"T037",dist:485}] },
-      { label:"Closer Boars (340, 440 yd)", slots:[{tid:"T036",dist:340},{tid:"T037",dist:440}] }
+      { label:"2× Boar 16\" NTF (325, 395 yd)", slots:[{tid:"T036",dist:325},{tid:"T037",dist:395}] },
+      { label:"Stretch Boars (385, 485 yd)", slots:[{tid:"T036",dist:385},{tid:"T037",dist:485}] }
     ]
   },
   {
     uid:"st12", onx:"s12 (Mover)", title:"Running Bison Mover", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.12928, lon:-108.33709,
-    scene:"4 positions on a boulder-strewn rocky bench shooting a moving target across the sage valley.",
-    why:"Single-slot 16\" Bison #1 (16×11.3\") at 350 yd gives a chunky, forgiving profile on the mover — and leaves Bison 16\" #2 (T034) free for S17 Big Game Draw.",
-    slots:[{tid:"T033",dist:350},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.12928, lon:-108.33709, endLat:39.13115, endLon:-108.33892, hdg:"323° NW", lineYd:286,
+    scene:"4 positions on a boulder-strewn rocky bench shooting NW (323°) at a mover across the sage valley (286 yd line).",
+    why:"Single-slot 16\" Bison #1 (16×11.3\") at 285 yd matches your 286 yd mover line cleanly — chunky, forgiving lead width while leaving Bison 16\" #2 for S17.",
+    slots:[{tid:"T033",dist:285},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Bison 16\" #1 (350 yd)", slots:[{tid:"T033",dist:350}] },
-      { label:"Coyote M (340 yd)", slots:[{tid:"T005",dist:340}] },
-      { label:"Square 12\" (350 yd)", slots:[{tid:"T056",dist:350}] }
+      { label:"Bison 16\" #1 (285 yd)", slots:[{tid:"T033",dist:285}] },
+      { label:"Coyote M (285 yd)", slots:[{tid:"T005",dist:285}] },
+      { label:"Square 12\" (285 yd)", slots:[{tid:"T056",dist:285}] }
     ]
   },
   {
     uid:"st13", onx:"s13", title:"Book Cliffs Scree Long Bomb", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.12917, lon:-108.33742,
-    scene:"Near Lower Parking Lot; open flat looking straight at huge cliff talus/scree fans (2 targets flanking scree).",
-    why:"Signature stage of the match — your two biggest targets (30\" Bighorn Rams, 373 in²) flanking the scree at 860 & 985 yd (2.1–2.4 MOA).",
-    slots:[{tid:"T043",dist:860},{tid:"T044",dist:985},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.12917, lon:-108.33742, endLat:39.12983, endLon:-108.34704, hdg:"275° W", lineYd:911,
+    scene:"Near Lower Parking Lot; open flat shooting West (275°) straight at huge cliff talus/scree fans (911 yd line).",
+    why:"Signature stage of the match — your two biggest targets (30\" Bighorn Rams, 373 in²) flanking the scree at 815 & 910 yd (2.3–2.6 MOA) matching your 911 yd line.",
+    slots:[{tid:"T043",dist:815},{tid:"T044",dist:910},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Bighorn Rams 30\" (860, 985 yd)", slots:[{tid:"T043",dist:860},{tid:"T044",dist:985}] },
-      { label:"Closer Rams (825, 950 yd)", slots:[{tid:"T043",dist:825},{tid:"T044",dist:950}] }
+      { label:"2× Bighorn Rams 30\" (815, 910 yd)", slots:[{tid:"T043",dist:815},{tid:"T044",dist:910}] },
+      { label:"Push to 1K (860, 985 yd)", slots:[{tid:"T043",dist:860},{tid:"T044",dist:985}] }
     ]
   },
   {
     uid:"st14", onx:"s14", title:"Hitching Post Deer", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.12885, lon:-108.33792,
-    scene:"Near Lower Parking Lot; 4 positions off a hitching post prop.",
-    why:"Switched from Square 12\" to your Medium Deer (18×12.9\") at 475 yd (2.4 MOA) — realistic hunting silhouette off the hitching post.",
+    lat:39.12885, lon:-108.33792, endLat:39.13237, endLon:-108.34012, hdg:"334° NNW", lineYd:475,
+    scene:"Near Lower Parking Lot; 4 positions off a hitching post prop shooting NNW (334°) at 475 yd.",
+    why:"Medium Deer (18×12.9\") sits dead-on your 475 yd line (2.4 MOA) — realistic hunting silhouette off the hitching post.",
     slots:[{tid:"T021",dist:475},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Deer M (475 yd)", slots:[{tid:"T021",dist:475}] },
@@ -460,36 +449,36 @@ const DEFAULT_STAGES = [
   },
   {
     uid:"st15", onx:"s15", title:"Boar Herd Up the Draw", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.12864, lon:-108.33816,
-    scene:"1 position on golden sandstone boulders next to a juniper, 4 targets near-to-far up the rocky draw.",
-    why:"All four matching 18\" Boars stepping 430 → 625 yd (1.9–2.7 MOA) up the rocky draw.",
-    slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}],
+    lat:39.12864, lon:-108.33816, endLat:39.13292, endLon:-108.33951, hdg:"346° NNW", lineYd:536,
+    scene:"1 position on golden sandstone boulders next to a juniper, shooting NNW (346°) near-to-far up the rocky draw (~536 yd line).",
+    why:"All four matching 18\" Boars stepping cleanly from 370 to 535 yd (2.2–3.1 MOA) right along your 536 yd draw line.",
+    slots:[{tid:"T038",dist:370},{tid:"T039",dist:425},{tid:"T040",dist:480},{tid:"T101",dist:535}],
     ideas:[
-      { label:"4× Boar 18\" (430–625 yd)", slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}] },
-      { label:"Closer Boars 18\" (380–560 yd)", slots:[{tid:"T038",dist:380},{tid:"T039",dist:440},{tid:"T040",dist:500},{tid:"T101",dist:560}] }
+      { label:"4× Boar 18\" (370–535 yd)", slots:[{tid:"T038",dist:370},{tid:"T039",dist:425},{tid:"T040",dist:480},{tid:"T101",dist:535}] },
+      { label:"Stretch Boars 18\" (430–625 yd)", slots:[{tid:"T038",dist:430},{tid:"T039",dist:495},{tid:"T040",dist:560},{tid:"T101",dist:625}] }
     ]
   },
   {
     uid:"st16", onx:"s16", title:"Valley Bobcats", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.12846, lon:-108.33902,
-    scene:"Near Upper Parking Lot; rocky juniper outcrop overlooking a wide sage/juniper valley (old coyote/circles spot).",
-    why:"Stepping Medium Bobcat near (465 yd, 2.2 MOA) → Large Bobcat #2 far (650 yd, 2.1 MOA) keeps difficulty super consistent and frees Large Bobcat #1 for the S09 skyline.",
-    slots:[{tid:"T024",dist:465},{tid:"T026",dist:650},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.12846, lon:-108.33902, endLat:39.13346, endLon:-108.33810, hdg:"8° N", lineYd:615,
+    scene:"Near Upper Parking Lot; rocky juniper outcrop shooting North (8°) down/across the sage valley (~615 yd line).",
+    why:"Stepping Medium Bobcat near (465 yd, 2.2 MOA) → Large Bobcat #2 far (615 yd, 2.3 MOA) matches your 615 yd line cleanly and frees Large Bobcat #1 for S09.",
+    slots:[{tid:"T024",dist:465},{tid:"T026",dist:615},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Bobcat M + Bobcat L (465, 650 yd)", slots:[{tid:"T024",dist:465},{tid:"T026",dist:650}] },
-      { label:"Closer Bobcats (420, 585 yd)", slots:[{tid:"T024",dist:420},{tid:"T026",dist:585}] }
+      { label:"Bobcat M + Bobcat L (465, 615 yd)", slots:[{tid:"T024",dist:465},{tid:"T026",dist:615}] },
+      { label:"Closer Bobcats (420, 560 yd)", slots:[{tid:"T024",dist:420},{tid:"T026",dist:560}] }
     ]
   },
   {
     uid:"st17", onx:"s18", title:"Boulder Pile Wolves", fmt:"2tar2pos", active:true, pinFix:null,
-    lat:39.12848, lon:-108.33930,
-    scene:"2 positions behind a great pile of weathered tan sandstone boulders (note: only 27 yd from s16).",
-    why:"Tall 17.8\" Howling Wolves stand out clearly at 500 & 610 yd (2.0–2.4 MOA) — or swap with Dead Snag 400 below if you want more room from S15.",
-    slots:[{tid:"T041",dist:500},{tid:"T042",dist:610},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.12848, lon:-108.33930, endLat:39.13001, endLon:-108.34481, hdg:"290° WNW", lineYd:552,
+    scene:"2 positions behind weathered tan sandstone boulders shooting WNW (290°) toward sunlit ridges (~552 yd line; 27 yd from S15).",
+    why:"Tall 17.8\" Howling Wolves at 465 & 550 yd (2.2–2.6 MOA) sit right on your 552 yd line — or swap with Dead Snag 400 below if you want more room from S15.",
+    slots:[{tid:"T041",dist:465},{tid:"T042",dist:550},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Howling Wolves (500, 610 yd)", slots:[{tid:"T041",dist:500},{tid:"T042",dist:610}] },
-      { label:"Closer Wolves (455, 560 yd)", slots:[{tid:"T041",dist:455},{tid:"T042",dist:560}] },
-      { label:"2× Diamond 16\" (465, 575 yd)", slots:[{tid:"T059",dist:465},{tid:"T060",dist:575}] }
+      { label:"2× Howling Wolves (465, 550 yd)", slots:[{tid:"T041",dist:465},{tid:"T042",dist:550}] },
+      { label:"Stretch Wolves (500, 610 yd)", slots:[{tid:"T041",dist:500},{tid:"T042",dist:610}] },
+      { label:"2× Diamond 16\" (465, 550 yd)", slots:[{tid:"T059",dist:465},{tid:"T060",dist:550}] }
     ]
   },
   {
@@ -502,13 +491,13 @@ const DEFAULT_STAGES = [
   },
   {
     uid:"st19", onx:"s21 (draw)", title:"Big Game Draw", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.12780, lon:-108.34122,
-    scene:"1 position on a dirt bench between two junipers, 4 targets near-to-far up the draw (Turkey → Deer → Deer → Bison).",
-    why:"Turkey S #2 (345 yd), 2× Large Deer (545, 585 yd), and Bison 16\" #2 (625 yd) — uses your 2nd Bison 16\" cleanly (no Mover conflict!) at 1.9–2.8 MOA, or click below to put the smaller 16\" Bison ahead of the 24\" Deer.",
-    slots:[{tid:"T017",dist:345},{tid:"T022",dist:545},{tid:"T023",dist:585},{tid:"T034",dist:625}],
+    lat:39.12780, lon:-108.34122, endLat:39.13224, endLon:-108.34119, hdg:"0° N", lineYd:540,
+    scene:"1 position on a dirt bench between two junipers, shooting due North (0°) up the draw (~540 yd line).",
+    why:"Turkey S #2 (325 yd), 2× Large Deer (440, 495 yd), and Bison 16\" #2 (540 yd) step cleanly up your 540 yd North draw (2.2–3.5 MOA) — or click to place Bison 16\" ahead of the 24\" Deer.",
+    slots:[{tid:"T017",dist:325},{tid:"T022",dist:440},{tid:"T023",dist:495},{tid:"T034",dist:540}],
     ideas:[
-      { label:"Turkey → 2× Deer L → Bison 16\" (345–625 yd)", slots:[{tid:"T017",dist:345},{tid:"T022",dist:545},{tid:"T023",dist:585},{tid:"T034",dist:625}] },
-      { label:"Turkey → Bison 16\" → 2× Deer L (345–690 yd — by size)", slots:[{tid:"T017",dist:345},{tid:"T034",dist:485},{tid:"T022",dist:585},{tid:"T023",dist:690}] }
+      { label:"Turkey → 2× Deer L → Bison 16\" (325–540 yd)", slots:[{tid:"T017",dist:325},{tid:"T022",dist:440},{tid:"T023",dist:495},{tid:"T034",dist:540}] },
+      { label:"Turkey → Bison 16\" → 2× Deer L (325–540 yd — by size)", slots:[{tid:"T017",dist:325},{tid:"T034",dist:430},{tid:"T022",dist:490},{tid:"T023",dist:540}] }
     ]
   },
   {
@@ -521,36 +510,36 @@ const DEFAULT_STAGES = [
   },
   {
     uid:"st22", onx:"s23", title:"Western Skyline Coyotes", fmt:"4tar1pos", active:true, pinFix:null,
-    lat:39.12782, lon:-108.34185,
-    scene:"4 targets skylined along the grassy ridge/rimrock (max ~475–500 yd; watch afternoon sun glare on left).",
-    why:"Swapped all 4 Coyotes (2× Medium + 2× 18\") onto the grassy skyline at 355–490 yd (2.2–2.9 MOA) — fits the 475–500 yd max cleanly!",
-    slots:[{tid:"T002",dist:355},{tid:"T003",dist:400},{tid:"T045",dist:445},{tid:"T046",dist:490}],
+    lat:39.12782, lon:-108.34185, endLat:39.12674, endLon:-108.34680, hdg:"254° WSW", lineYd:485,
+    scene:"4 targets skylined along the grassy ridge shooting WSW (254°) out to 485 yd (watch afternoon sun glare on left).",
+    why:"All 4 Coyotes (2× Medium + 2× 18\") stepping 345 → 485 yd (2.2–3.0 MOA) sit dead-on your 485 yd WSW line!",
+    slots:[{tid:"T002",dist:345},{tid:"T003",dist:390},{tid:"T045",dist:440},{tid:"T046",dist:485}],
     ideas:[
-      { label:"2× Coyote M + 2× Coyote 18\" (355–490 yd)", slots:[{tid:"T002",dist:355},{tid:"T003",dist:400},{tid:"T045",dist:445},{tid:"T046",dist:490}] },
-      { label:"4× Existing Coyote M (350–485 yd)", slots:[{tid:"T002",dist:350},{tid:"T003",dist:395},{tid:"T004",dist:440},{tid:"T005",dist:485}] }
+      { label:"2× Coyote M + 2× Coyote 18\" (345–485 yd)", slots:[{tid:"T002",dist:345},{tid:"T003",dist:390},{tid:"T045",dist:440},{tid:"T046",dist:485}] },
+      { label:"4× Existing Coyote M (345–485 yd)", slots:[{tid:"T002",dist:345},{tid:"T003",dist:390},{tid:"T004",dist:440},{tid:"T005",dist:485}] }
     ]
   },
   {
-    uid:"st21", onx:"s22", title:"620-Yard Bison Spread", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.12731, lon:-108.34179,
-    scene:"Top of the ridge: 4 spread-out natural positions on the SW rocky outcrop shooting across to rimrock (~615 yd).",
-    why:"Your 24\" Bison (263 in², 3-slot) is tailor-made for 'Big-ish target at 615 from 4 spread-out positions' right before squads walk back down to S20 UHRC.",
-    slots:[{tid:"T035",dist:620},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    uid:"st21", onx:"s22", title:"640-Yard Bison Spread", fmt:"1tar4pos", active:true, pinFix:null,
+    lat:39.12731, lon:-108.34179, endLat:39.13117, endLon:-108.34638, hdg:"317° NW", lineYd:639,
+    scene:"Top of the ridge: 4 spread-out natural positions shooting NW (317°) across to rimrock (639 yd line).",
+    why:"Your 24\" Bison (263 in², 3-slot) at 640 yd (2.7 MOA) sits dead-on your 639 yd NW line right before squads walk back down to S20 UHRC.",
+    slots:[{tid:"T035",dist:640},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Bison 24\" (620 yd)", slots:[{tid:"T035",dist:620}] },
+      { label:"Bison 24\" (640 yd)", slots:[{tid:"T035",dist:640}] },
       { label:"Stretch Bison (680 yd)", slots:[{tid:"T035",dist:680}] }
     ]
   },
   {
     uid:"st08", onx:"s? (Uhrc)", title:"UHRC Return", fmt:"1tar4pos", active:true, pinFix:null,
-    lat:39.13109, lon:-108.33172,
-    scene:"Rocky juniper hilltop off the east side of the ridge — kept as Stage 20 so squads hit it on their way back down from the top to Stage 1.",
-    why:"Turkey (S) at ~325 yd (2.5 MOA) gives a fun, unique closing target on the return loop — or click to swap in Rabbit 12\" (385 yd) or Bobcat M (440 yd) if the shot runs deeper.",
-    slots:[{tid:"T016",dist:325},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    lat:39.13109, lon:-108.33172, endLat:39.12847, endLon:-108.33257, hdg:"194° SSW", lineYd:329,
+    scene:"Rocky juniper hilltop off the east side of the ridge shooting SSW (194°) down the canyon (329 yd line) — Stage 20 on the return walk.",
+    why:"Turkey (S) #1 at 330 yd (2.4 MOA) sits dead-on your 329 yd SSW line for a fun closing target on the walk back to Stage 1.",
+    slots:[{tid:"T016",dist:330},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Turkey S #1 (325 yd)", slots:[{tid:"T016",dist:325}] },
-      { label:"Rabbit 12\" (385 yd)", slots:[{tid:"T049",dist:385}] },
-      { label:"Square 12\" (475 yd)", slots:[{tid:"T056",dist:475}] }
+      { label:"Turkey S #1 (330 yd)", slots:[{tid:"T016",dist:330}] },
+      { label:"Rabbit 12\" (330 yd — bigger)", slots:[{tid:"T049",dist:330}] },
+      { label:"Square 12\" (330 yd)", slots:[{tid:"T056",dist:330}] }
     ]
   }
 ];
@@ -563,7 +552,7 @@ const PARKING = [
 // ============================================================
 // 4. STATE & HELPERS
 // ============================================================
-const STORAGE_KEY = "cameo_nrl_simple_v11";
+const STORAGE_KEY = "cameo_nrl_simple_v12";
 let stages = loadState();
 let currentTab = "stages";
 let stageFilter = "active";
@@ -852,6 +841,7 @@ function renderStages() {
               <h2 class="text-base font-bold leading-tight">${s.title}</h2>
               <span class="text-xs font-mono text-[var(--muted-foreground)]">(${s.onx})</span>
               <span class="text-xs font-medium px-2 py-0.5 rounded-full ${info.cls}">${info.pill}</span>
+              ${(s.active && s.hdg) ? `<span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full tag-muted">🧭 ${s.hdg}${s.lineYd ? " · " + s.lineYd + " yd line" : ""}</span>` : ""}
               ${s.pinFix ? `<span class="text-xs px-2 py-0.5 rounded-full tag-spicy font-medium">Fix onX pin: ${s.pinFix}</span>` : ""}
             </div>
             <p class="text-xs text-[var(--foreground)]"><strong>Setup:</strong> ${s.scene}</p>
@@ -909,26 +899,36 @@ function renderStages() {
 }
 
 // ============================================================
-// 7. CAMEO RIDGE MAP (TAB 2)
+// 7. CAMEO RIDGE MAP (TAB 2) — WITH REAL ONX FIRING LINES!
 // ============================================================
 function renderMap() {
   const svg = document.getElementById("ridge-svg");
   const allPts = [...stages, ...PARKING];
-  const minLat = Math.min(...allPts.map(p=>p.lat)) - 0.0007, maxLat = Math.max(...allPts.map(p=>p.lat)) + 0.0007;
-  const minLon = Math.min(...allPts.map(p=>p.lon)) - 0.0009, maxLon = Math.max(...allPts.map(p=>p.lon)) + 0.0009;
-  const W = 760, H = 440, pad = 42, cosLat = Math.cos(39.13*Math.PI/180);
+  for (const s of stages) {
+    if (s.active && s.endLat && s.endLon) allPts.push({ lat: s.endLat, lon: s.endLon });
+  }
+  const minLat = Math.min(...allPts.map(p=>p.lat)) - 0.0008, maxLat = Math.max(...allPts.map(p=>p.lat)) + 0.0008;
+  const minLon = Math.min(...allPts.map(p=>p.lon)) - 0.0010, maxLon = Math.max(...allPts.map(p=>p.lon)) + 0.0010;
+  const W = 760, H = 440, pad = 34, cosLat = Math.cos(39.13*Math.PI/180);
   const lonSpan = (maxLon-minLon)*cosLat, latSpan = maxLat-minLat;
   const scale = Math.min((W-2*pad)/lonSpan, (H-2*pad)/latSpan);
   const ox = (W - lonSpan*scale)/2, oy = (H - latSpan*scale)/2;
   const proj = (lat, lon) => ({ x: ox + (lon-minLon)*cosLat*scale, y: H - (oy + (lat-minLat)*scale) });
 
-  let html = `<text x="${W-30}" y="22" fill="#52525b" font-size="12" font-family="monospace" font-weight="bold">N ↑</text>`;
-  html += `<text x="14" y="22" fill="#52525b" font-size="12" font-family="monospace">Book Cliffs Escarpment (NW / Downrange) ↖</text>`;
+  let html = `<text x="${W-34}" y="22" fill="#52525b" font-size="12" font-family="monospace" font-weight="bold">N ↑</text>`;
+  html += `<text x="14" y="22" fill="#52525b" font-size="12" font-family="monospace">Cameo LRP · Real onX Firing Directions &amp; Ranges</text>`;
 
   const active = stages.filter(s => s.active);
   if (active.length > 1) {
     const pts = active.map(s => { const p = proj(s.lat, s.lon); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
-    html += `<polyline points="${pts}" fill="none" stroke="#71717a" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.6"/>`;
+    html += `<polyline points="${pts}" fill="none" stroke="#71717a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>`;
+  }
+  // Draw actual onX firing lines!
+  for (const s of active) {
+    if (!s.endLat || !s.endLon) continue;
+    const p1 = proj(s.lat, s.lon), p2 = proj(s.endLat, s.endLon), info = fmtInfo(s.fmt), isSel = s.uid === selectedMapUid;
+    html += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${info.hex}" stroke-width="${isSel ? 3.5 : 1.9}" opacity="${isSel ? 0.95 : 0.65}" stroke-linecap="round"/>`;
+    html += `<circle cx="${p2.x.toFixed(1)}" cy="${p2.y.toFixed(1)}" r="${isSel ? 4 : 2.6}" fill="${info.hex}" opacity="${isSel ? 1 : 0.75}"/>`;
   }
   for (let i = 0; i < active.length; i++) {
     for (let j = i+1; j < active.length; j++) {
@@ -940,8 +940,8 @@ function renderMap() {
   }
   for (const pk of PARKING) {
     const p = proj(pk.lat, pk.lon);
-    html += `<rect x="${p.x-6}" y="${p.y-6}" width="12" height="12" rx="2" fill="#ca8a04" stroke="#ffffff" stroke-width="1.5"/>
-             <text x="${p.x+10}" y="${p.y+14}" fill="#52525b" font-size="12" font-family="monospace">${pk.name}</text>`;
+    html += `<rect x="${p.x-5}" y="${p.y-5}" width="10" height="10" rx="2" fill="#ca8a04" stroke="#ffffff" stroke-width="1.5"/>
+             <text x="${p.x+9}" y="${p.y+12}" fill="#52525b" font-size="11" font-family="monospace">${pk.name}</text>`;
   }
 
   let n = 0;
@@ -949,15 +949,15 @@ function renderMap() {
   stages.forEach(s => { if (s.active) numMap.set(s.uid, ++n); });
 
   for (const s of stages) {
-    const p = proj(s.lat, s.lon), info = fmtInfo(s.fmt), sel = s.uid === selectedMapUid, num = numMap.get(s.uid), r = sel ? 12 : 9.5;
+    const p = proj(s.lat, s.lon), info = fmtInfo(s.fmt), sel = s.uid === selectedMapUid, num = numMap.get(s.uid), r = sel ? 11.5 : 8.8;
     html += `<g class="map-pin cursor-pointer" data-uid="${s.uid}">
-      ${sel ? `<circle cx="${p.x}" cy="${p.y}" r="${r+5}" fill="none" stroke="#18181b" stroke-width="2"/>` : ""}
-      <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${s.active ? info.hex : '#ffffff'}" stroke="${info.hex}" stroke-width="2.2" ${s.active ? '' : 'stroke-dasharray="3 2"'}/>
-      <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="${s.active ? '#ffffff' : info.hex}" font-size="12" font-weight="bold" font-family="monospace">${s.active ? num : '×'}</text>
+      ${sel ? `<circle cx="${p.x}" cy="${p.y}" r="${r+4.5}" fill="none" stroke="#18181b" stroke-width="2"/>` : ""}
+      <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${s.active ? info.hex : '#ffffff'}" stroke="${info.hex}" stroke-width="2" ${s.active ? '' : 'stroke-dasharray="3 2"'}/>
+      <text x="${p.x}" y="${p.y+3.8}" text-anchor="middle" fill="${s.active ? '#ffffff' : info.hex}" font-size="11" font-weight="bold" font-family="monospace">${s.active ? num : '×'}</text>
     </g>`;
   }
   const sb = 0.001644 * scale;
-  html += `<g transform="translate(16,${H-20})"><line x1="0" y1="0" x2="${sb.toFixed(1)}" y2="0" stroke="#18181b" stroke-width="2"/><text x="${(sb+8).toFixed(1)}" y="4" fill="#52525b" font-size="12" font-family="monospace">~200 yds</text></g>`;
+  html += `<g transform="translate(16,${H-18})"><line x1="0" y1="0" x2="${sb.toFixed(1)}" y2="0" stroke="#18181b" stroke-width="2"/><text x="${(sb+8).toFixed(1)}" y="4" fill="#52525b" font-size="12" font-family="monospace">~200 yds</text></g>`;
   svg.innerHTML = html;
 
   const sel = stages.find(s => s.uid === selectedMapUid) || stages[0];
@@ -978,7 +978,10 @@ function renderMap() {
       </div>
       <button id="map-toggle" data-uid="${sel.uid}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[#f6f5f1] cursor-pointer">${sel.active ? "Cut" : "Add In"}</button>
     </div>
-    <span class="inline-block text-xs px-2 py-0.5 rounded-full ${info.cls}">${info.pill}</span>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="inline-block text-xs px-2 py-0.5 rounded-full ${info.cls}">${info.pill}</span>
+      ${(sel.active && sel.hdg) ? `<span class="inline-block text-xs font-mono font-semibold px-2 py-0.5 rounded-full tag-muted">🧭 ${sel.hdg} · ${sel.lineYd} yd</span>` : ""}
+    </div>
     <p class="text-xs">${sel.scene}</p>
     <p class="text-xs text-[var(--muted-foreground)]">${sel.why}</p>
     <div class="bg-[#faf9f6] border border-[var(--border)] rounded-xl px-3 py-1">${tList}</div>
@@ -986,23 +989,67 @@ function renderMap() {
 }
 
 // ============================================================
-// 8. TARGET BANK & INCH-SCALE WALL (TAB 3)
+// 8. TARGET BANK & INCH-SCALE WALL (TAB 3) — CLEAR USED vs. SPARES!
 // ============================================================
 function renderBank() {
+  const assignments = getAssignments();
+
+  // Top 4 clickable status summary cards
+  const usedList = TARGET_BANK.filter(t => assignments.has(t.id));
+  const spareList = TARGET_BANK.filter(t => !assignments.has(t.id) && !t.truing && !t.skip && !t.side);
+  const specialList = TARGET_BANK.filter(t => !assignments.has(t.id) && (t.truing || t.skip || t.side));
+
+  document.getElementById("bank-summary").innerHTML = `
+    <button type="button" data-bf="used" class="bf-card text-left bg-[var(--card)] border ${bankFilter==="used" ? "border-[#166534] ring-2 ring-[#dcfce7]" : "border-[var(--border)]"} rounded-2xl p-3.5 cursor-pointer hover:border-[#166534] transition">
+      <div class="text-xs font-semibold text-[#166534]">In Match</div>
+      <div class="text-2xl font-extrabold font-mono mt-0.5">${usedList.length}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">Assigned to S01–S20</div>
+    </button>
+    <button type="button" data-bf="spare" class="bf-card text-left bg-[var(--card)] border ${bankFilter==="spare" ? "border-[#b45309] ring-2 ring-[#fef3c7]" : "border-[var(--border)]"} rounded-2xl p-3.5 cursor-pointer hover:border-[#b45309] transition">
+      <div class="text-xs font-semibold text-[#92400e]">Available Spares</div>
+      <div class="text-2xl font-extrabold font-mono mt-0.5">${spareList.length}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">Ready on trailer / backups</div>
+    </button>
+    <button type="button" data-bf="special" class="bf-card text-left bg-[var(--card)] border ${bankFilter==="special" ? "border-[#5b21b6] ring-2 ring-[#ede9fe]" : "border-[var(--border)]"} rounded-2xl p-3.5 cursor-pointer hover:border-[#5b21b6] transition">
+      <div class="text-xs font-semibold text-[#5b21b6]">Side Stage &amp; Zero</div>
+      <div class="text-2xl font-extrabold font-mono mt-0.5">5</div>
+      <div class="text-xs text-[var(--muted-foreground)]">2 Flock Cams · 3 Truing Bars</div>
+    </button>
+    <button type="button" data-bf="all" class="bf-card text-left bg-[var(--card)] border ${bankFilter==="all" ? "border-[#1f513f] ring-2 ring-[#dcfce7]" : "border-[var(--border)]"} rounded-2xl p-3.5 cursor-pointer hover:border-[#1f513f] transition">
+      <div class="text-xs font-semibold text-[var(--muted-foreground)]">Total Inventory</div>
+      <div class="text-2xl font-extrabold font-mono mt-0.5">${TARGET_BANK.length}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">Includes 2 excluded hornets</div>
+    </button>
+  `;
+
+  // Inch-scale silhouette wall with live used/total pill on each shape
   const uniq = new Map();
   for (const t of TARGET_BANK) {
     const k = t.shape + "|" + t.w + "|" + t.h;
-    if (!uniq.has(k)) uniq.set(k, { t, qty: 0 });
-    uniq.get(k).qty++;
+    if (!uniq.has(k)) uniq.set(k, { t, qty: 0, used: 0, side: 0, truing: 0, skip: 0 });
+    const u = uniq.get(k);
+    u.qty++;
+    if (assignments.has(t.id)) u.used++;
+    if (t.side) u.side++;
+    if (t.truing) u.truing++;
+    if (t.skip) u.skip++;
   }
   const pxPerIn = 3.5;
-  document.getElementById("scale-wall").innerHTML = [...uniq.values()].sort((a,b) => a.t.eqD - b.t.eqD).map(({ t, qty }) => {
+  document.getElementById("scale-wall").innerHTML = [...uniq.values()].sort((a,b) => a.t.eqD - b.t.eqD).map(({ t, qty, used, side, truing, skip }) => {
     const sh = SILHOUETTES[t.shape];
+    let badge = "";
+    if (truing) badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-muted">Zero</span>`;
+    else if (side) badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-rev4">Side</span>`;
+    else if (skip) badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-hard">Skip</span>`;
+    else if (used === qty) badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-good">${used}/${qty} used</span>`;
+    else if (used > 0) badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-spicy">${used}/${qty} used</span>`;
+    else badge = `<span class="text-xs font-mono px-1.5 py-0.5 rounded tag-muted">${qty} spare</span>`;
     return `<div class="bg-white border border-[var(--border)] rounded-xl p-2 flex flex-col items-center justify-end gap-1">
       <svg class="steel-svg" viewBox="${sh.vb}" width="${Math.max(14, t.w*pxPerIn).toFixed(1)}" height="${Math.max(14, t.h*pxPerIn).toFixed(1)}" preserveAspectRatio="xMidYMid meet"><path d="${sh.d}"/></svg>
-      <div class="text-center leading-tight">
+      <div class="text-center leading-tight space-y-0.5">
         <div class="text-xs font-semibold">${t.name} <span class="font-mono text-[var(--muted-foreground)]">×${qty}</span></div>
         <div class="text-xs font-mono text-[var(--muted-foreground)]">${t.est?"~":""}${t.w}×${t.h}"</div>
+        <div>${badge}</div>
       </div>
     </div>`;
   }).join("");
@@ -1014,39 +1061,98 @@ function renderBank() {
     }`;
   });
 
-  const assignments = getAssignments();
   const q = bankSearch.trim().toLowerCase();
-  const rows = TARGET_BANK.filter(t => {
-    const used = assignments.has(t.id);
-    if (bankFilter === "used" && !used) return false;
-    if (bankFilter === "spare" && (used || t.truing || t.skip || t.side)) return false;
-    if (bankFilter === "rev4" && !t.rev4) return false;
-    if (bankFilter === "heavy" && t.slots !== 3) return false;
-    if (q && !(t.id + " " + t.name + " " + t.type).toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  document.getElementById("bank-tbody").innerHTML = rows.map(t => {
+  const stageByUid = Object.fromEntries(stages.map(s => [s.uid, s]));
+  const matchesQuery = t => {
+    if (!q) return true;
     const a = assignments.get(t.id);
-    return `<tr>
-      <td class="py-1.5 px-2.5">${svgThumb(t, 40, 30)}</td>
-      <td class="py-2 px-2.5">
-        <span class="font-semibold">${t.name}</span>
-        <span class="font-mono text-[var(--muted-foreground)] ml-1">${t.id}</span>
-        ${t.rev4 ? `<span class="ml-1 px-1.5 py-0.5 rounded tag-rev4 font-mono">REV4</span>` : ""}
-      </td>
-      <td class="py-2 px-2.5 font-mono">${t.est?"~":""}${t.w} × ${t.h}</td>
-      <td class="py-2 px-2.5 font-mono">${t.slots === 3 ? `<span class="px-1.5 py-0.5 rounded tag-spicy">3-slot</span>` : "1"}</td>
-      <td class="py-2 px-2.5 font-mono">${t.band} yd</td>
-      <td class="py-2 px-2.5 font-mono">
-        ${t.truing ? `<span class="px-2 py-0.5 rounded-full tag-muted">Zero Range</span>`
-          : t.side ? `<span class="px-2 py-0.5 rounded-full tag-rev4">Hidden Side Stage</span>`
-          : t.skip ? `<span class="px-2 py-0.5 rounded-full tag-hard">Excluded (Too Small)</span>`
-          : a ? `<span class="px-2 py-0.5 rounded-full tag-good">Stg ${a.stageNum} · ${a.dist} yd</span>`
-          : `<span class="text-[var(--muted-foreground)]">Spare</span>`}
-      </td>
-    </tr>`;
-  }).join("");
+    const hay = `${t.id} ${t.name} ${t.type} ${a ? "stage " + a.stageNum + " s" + String(a.stageNum).padStart(2,"0") + " " + a.title : "spare"}`.toLowerCase();
+    return hay.includes(q);
+  };
+  const passesExtra = t => {
+    if (bankFilter === "rev4") return !!t.rev4;
+    if (bankFilter === "heavy") return t.slots === 3;
+    return true;
+  };
+
+  const renderTable = (items, emptyMsg) => {
+    if (!items.length) return `<p class="text-xs text-[var(--muted-foreground)] py-2">${emptyMsg}</p>`;
+    return `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+          <th class="py-2 px-2.5 font-semibold">Shape</th>
+          <th class="py-2 px-2.5 font-semibold">Target</th>
+          <th class="py-2 px-2.5 font-semibold">Size (in)</th>
+          <th class="py-2 px-2.5 font-semibold">Slots</th>
+          <th class="py-2 px-2.5 font-semibold">Assignment / Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border)]">${items.map(t => {
+        const a = assignments.get(t.id);
+        const stg = a ? stageByUid[a.uid] : null;
+        return `<tr>
+          <td class="py-1.5 px-2.5">${svgThumb(t, 40, 30)}</td>
+          <td class="py-2 px-2.5">
+            <span class="font-semibold">${t.name}</span>
+            <span class="font-mono text-[var(--muted-foreground)] ml-1">${t.id}</span>
+            ${t.rev4 ? `<span class="ml-1 px-1.5 py-0.5 rounded tag-rev4 font-mono">REV4</span>` : ""}
+          </td>
+          <td class="py-2 px-2.5 font-mono">${t.est?"~":""}${t.w} × ${t.h}</td>
+          <td class="py-2 px-2.5 font-mono">${t.slots === 3 ? `<span class="px-1.5 py-0.5 rounded tag-spicy">3-slot</span>` : "1"}</td>
+          <td class="py-2 px-2.5">
+            ${t.truing ? `<span class="font-mono px-2 py-0.5 rounded-full tag-muted">Zero Range (${t.band})</span>`
+              : t.side ? `<span class="font-mono px-2 py-0.5 rounded-full tag-rev4">Hidden Side Stage</span>`
+              : t.skip ? `<span class="font-mono px-2 py-0.5 rounded-full tag-hard">Excluded (Too Small)</span>`
+              : a ? `<div class="flex flex-wrap items-center gap-1.5"><span class="font-mono font-bold px-2 py-0.5 rounded-full tag-good">S${String(a.stageNum).padStart(2,"0")} · ${a.dist} yd</span><span class="font-medium">${a.title}</span>${stg?.hdg ? `<span class="font-mono text-[var(--muted-foreground)]">(${stg.hdg})</span>` : ""}</div>`
+              : `<span class="font-mono px-2 py-0.5 rounded-full tag-spicy">Spare · best ${t.band} yd</span>`}
+          </td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>`;
+  };
+
+  const usedFiltered = usedList.filter(t => matchesQuery(t) && passesExtra(t))
+    .sort((a,b) => (assignments.get(a.id).stageNum - assignments.get(b.id).stageNum) || (assignments.get(a.id).slotIdx - assignments.get(b.id).slotIdx));
+  const spareFiltered = spareList.filter(t => matchesQuery(t) && passesExtra(t));
+  const specialFiltered = specialList.filter(t => matchesQuery(t) && passesExtra(t));
+
+  // Build compact "Left on the Trailer" spare pill summary
+  const spareCounts = new Map();
+  for (const t of spareFiltered) spareCounts.set(t.name, (spareCounts.get(t.name) || 0) + 1);
+  const sparePills = [...spareCounts.entries()].map(([nm, ct]) =>
+    `<span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[#fef3c7] text-[#92400e] border border-[#fcd34d]">${ct}× ${nm}</span>`
+  ).join("");
+
+  let sectionsHtml = "";
+  const showUsed = bankFilter === "all" || bankFilter === "used" || bankFilter === "rev4" || bankFilter === "heavy";
+  const showSpare = bankFilter === "all" || bankFilter === "spare" || bankFilter === "rev4" || bankFilter === "heavy";
+  const showSpecial = bankFilter === "all" || bankFilter === "special" || bankFilter === "rev4" || bankFilter === "heavy";
+
+  if (showUsed) {
+    sectionsHtml += `<div class="rounded-xl border border-[#86efac] bg-[#f7fdf9] p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#166534]">In Match (${usedFiltered.length}) — Ordered by Stage</h3>
+      </div>
+      <div class="bg-white rounded-lg border border-[var(--border)] px-1">${renderTable(usedFiltered, "No matching targets in the match.")}</div>
+    </div>`;
+  }
+  if (showSpare) {
+    sectionsHtml += `<div class="rounded-xl border border-[#fcd34d] bg-[#fffdf5] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#92400e]">Available Spares (${spareFiltered.length}) — Left on Trailer</h3>
+      </div>
+      ${sparePills ? `<div class="flex flex-wrap gap-1.5">${sparePills}</div>` : ""}
+      <div class="bg-white rounded-lg border border-[var(--border)] px-1">${renderTable(spareFiltered, "No matching spare targets.")}</div>
+    </div>`;
+  }
+  if (showSpecial && (specialFiltered.length || bankFilter === "special")) {
+    sectionsHtml += `<div class="rounded-xl border border-[var(--border)] bg-[#faf9f6] p-3 space-y-2">
+      <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Side Stage, Zero Range &amp; Excluded (${specialFiltered.length})</h3>
+      <div class="bg-white rounded-lg border border-[var(--border)] px-1">${renderTable(specialFiltered, "No special/excluded targets match.")}</div>
+    </div>`;
+  }
+
+  document.getElementById("bank-sections").innerHTML = sectionsHtml;
 }
 
 // ============================================================
@@ -1181,6 +1287,10 @@ document.getElementById("map-inspector").addEventListener("click", e => {
   renderAll();
 });
 
+document.getElementById("bank-summary").addEventListener("click", e => {
+  const b = e.target.closest(".bf-card");
+  if (b) { bankFilter = b.dataset.bf; renderBank(); }
+});
 document.getElementById("bank-filters").addEventListener("click", e => {
   const b = e.target.closest(".bf-btn");
   if (b) { bankFilter = b.dataset.bf; renderBank(); }
