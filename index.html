@@ -314,8 +314,8 @@ const DEFAULT_STAGES = [
     slots:[{tid:"T028",dist:385},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Standing Bear (385 yd — wind-safe)", slots:[{tid:"T028",dist:385}] },
-      { label:"Bobcat M (450 yd — wider)", slots:[{tid:"T024",dist:450}] },
-      { label:"Diamond 16\" (510 yd — push opener)", slots:[{tid:"T059",dist:510}] }
+      { label:"Square 12\" (500 yd — bigger)", slots:[{tid:"T056",dist:500}] },
+      { label:"Walking Bear M #2 (510 yd — push opener)", slots:[{tid:"T020",dist:510}] }
     ]
   },
   {
@@ -395,21 +395,21 @@ const DEFAULT_STAGES = [
     slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}],
     ideas:[
       { label:"Marmot + Squirrel + 2× Ravens (200–285 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
-      { label:"Marmot + Squirrel + Raven + Turkey S #2 (200–295 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T017",dist:295}] },
+      { label:"Marmot + Squirrel + Raven + Rabbit 12\" (200–330 yd)", slots:[{tid:"R4-MAR1",dist:200},{tid:"R4-SQU1",dist:220},{tid:"T102",dist:255},{tid:"T049",dist:330}] },
       { label:"2× Squirrels + 2× Ravens (205–285 yd)", slots:[{tid:"R4-SQU1",dist:205},{tid:"R4-SQU2",dist:225},{tid:"T102",dist:255},{tid:"T103",dist:285}] },
       { label:"2× Rabbits S + 2× Ravens (230–305 yd)", slots:[{tid:"T102",dist:230},{tid:"T103",dist:255},{tid:"T014",dist:280},{tid:"T015",dist:305}] }
     ]
   },
   {
-    uid:"st10", onx:"s9", title:"Skyline Walking Bear", fmt:"1tar4pos", active:true, pinFix:null,
+    uid:"st10", onx:"s9", title:"Skyline Bobcat", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.13024, lon:-108.33631,
     scene:"4 positions beside a large sandstone boulder shooting up to a sunlit skyline ridge (~540 yd).",
-    why:"Upgraded to Walking Bear (M) #2 (18×10.9\", 1-slot) for the ~540 yd skyline — gives a solid 2.2 MOA target on the ridge.",
-    slots:[{tid:"T020",dist:540},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
+    why:"Large Bobcat #1 (22×13.9\") on the ~540 yd skyline gives a generous 2.6 MOA silhouette while keeping your original Skyline Bobcat concept!",
+    slots:[{tid:"T025",dist:540},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
+      { label:"Bobcat L #1 (540 yd)", slots:[{tid:"T025",dist:540}] },
       { label:"Walking Bear M #2 (540 yd)", slots:[{tid:"T020",dist:540}] },
-      { label:"Diamond 16\" (540 yd)", slots:[{tid:"T059",dist:540}] },
-      { label:"Bobcat M (500 yd — spicier)", slots:[{tid:"T024",dist:500}] }
+      { label:"Square 12\" (540 yd)", slots:[{tid:"T056",dist:540}] }
     ]
   },
   {
@@ -427,12 +427,12 @@ const DEFAULT_STAGES = [
     uid:"st12", onx:"s12 (Mover)", title:"Running Bison Mover", fmt:"1tar4pos", active:true, pinFix:null,
     lat:39.12928, lon:-108.33709,
     scene:"4 positions on a boulder-strewn rocky bench shooting a moving target across the sage valley.",
-    why:"Single-slot 16\" Bison #1 (16×11.3\") at 350 yd gives a chunky, forgiving profile on the mover. (Heads-up: leaves only 1× Bison 16\" for S17 — swap Mover to Coyote M / Diamond 16\" if you want both Bison 16\" on S17.)",
+    why:"Single-slot 16\" Bison #1 (16×11.3\") at 350 yd gives a chunky, forgiving profile on the mover — and leaves Bison 16\" #2 (T034) free for S17 Big Game Draw.",
     slots:[{tid:"T033",dist:350},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
       { label:"Bison 16\" #1 (350 yd)", slots:[{tid:"T033",dist:350}] },
-      { label:"Coyote M (340 yd — frees Bison for S17)", slots:[{tid:"T005",dist:340}] },
-      { label:"Diamond 16\" (350 yd — frees Bison for S17)", slots:[{tid:"T059",dist:350}] }
+      { label:"Coyote M (340 yd)", slots:[{tid:"T005",dist:340}] },
+      { label:"Square 12\" (350 yd)", slots:[{tid:"T056",dist:350}] }
     ]
   },
   {
@@ -473,11 +473,11 @@ const DEFAULT_STAGES = [
     uid:"st16", onx:"s16", title:"Valley Bobcats", fmt:"2tar2pos", active:true, pinFix:null,
     lat:39.12846, lon:-108.33902,
     scene:"Near Upper Parking Lot; rocky juniper outcrop overlooking a wide sage/juniper valley (old coyote/circles spot).",
-    why:"Large Bobcats (22\" wide) stretched across the valley to 535 & 660 yd (2.1–2.6 MOA).",
-    slots:[{tid:"T025",dist:535},{tid:"T026",dist:660},{tid:"",dist:400},{tid:"",dist:400}],
+    why:"Stepping Medium Bobcat near (465 yd, 2.2 MOA) → Large Bobcat #2 far (650 yd, 2.1 MOA) keeps difficulty super consistent and frees Large Bobcat #1 for the S09 skyline.",
+    slots:[{tid:"T024",dist:465},{tid:"T026",dist:650},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"2× Bobcats L (535, 660 yd)", slots:[{tid:"T025",dist:535},{tid:"T026",dist:660}] },
-      { label:"Closer Bobcats (465, 585 yd)", slots:[{tid:"T025",dist:465},{tid:"T026",dist:585}] }
+      { label:"Bobcat M + Bobcat L (465, 650 yd)", slots:[{tid:"T024",dist:465},{tid:"T026",dist:650}] },
+      { label:"Closer Bobcats (420, 585 yd)", slots:[{tid:"T024",dist:420},{tid:"T026",dist:585}] }
     ]
   },
   {
@@ -503,13 +503,12 @@ const DEFAULT_STAGES = [
   {
     uid:"st19", onx:"s21 (draw)", title:"Big Game Draw", fmt:"4tar1pos", active:true, pinFix:null,
     lat:39.12780, lon:-108.34122,
-    scene:"1 position on a dirt bench between two junipers, 4 big targets near-to-far up the draw (swapped from Western Skyline).",
-    why:"Swapped your big targets into the deeper draw (475–725 yd, 2.1–2.4 MOA). Note: you only own 2× Bison 16\" total and T033 is on S11 Mover, so Square 12\" (T056) fills slot #2 alongside Bison 16\" #2 + 2× Deer L (swap Mover off T033 if you want 2× Bison 16\" here!).",
-    slots:[{tid:"T034",dist:475},{tid:"T056",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}],
+    scene:"1 position on a dirt bench between two junipers, 4 targets near-to-far up the draw (Turkey → Deer → Deer → Bison).",
+    why:"Turkey S #2 (345 yd), 2× Large Deer (545, 585 yd), and Bison 16\" #2 (625 yd) — uses your 2nd Bison 16\" cleanly (no Mover conflict!) at 1.9–2.8 MOA, or click below to put the smaller 16\" Bison ahead of the 24\" Deer.",
+    slots:[{tid:"T017",dist:345},{tid:"T022",dist:545},{tid:"T023",dist:585},{tid:"T034",dist:625}],
     ideas:[
-      { label:"Bison 16\" + Square 12\" + 2× Deer L (475–725 yd)", slots:[{tid:"T034",dist:475},{tid:"T056",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
-      { label:"Bison 16\" + Diamond 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T034",dist:475},{tid:"T059",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] },
-      { label:"2× Diamond 16\" + 2× Deer L (475–725 yd)", slots:[{tid:"T059",dist:475},{tid:"T060",dist:550},{tid:"T022",dist:635},{tid:"T023",dist:725}] }
+      { label:"Turkey → 2× Deer L → Bison 16\" (345–625 yd)", slots:[{tid:"T017",dist:345},{tid:"T022",dist:545},{tid:"T023",dist:585},{tid:"T034",dist:625}] },
+      { label:"Turkey → Bison 16\" → 2× Deer L (345–690 yd — by size)", slots:[{tid:"T017",dist:345},{tid:"T034",dist:485},{tid:"T022",dist:585},{tid:"T023",dist:690}] }
     ]
   },
   {
@@ -549,9 +548,9 @@ const DEFAULT_STAGES = [
     why:"Turkey (S) at ~325 yd (2.5 MOA) gives a fun, unique closing target on the return loop — or click to swap in Rabbit 12\" (385 yd) or Bobcat M (440 yd) if the shot runs deeper.",
     slots:[{tid:"T016",dist:325},{tid:"",dist:400},{tid:"",dist:400},{tid:"",dist:400}],
     ideas:[
-      { label:"Turkey S (325 yd)", slots:[{tid:"T016",dist:325}] },
+      { label:"Turkey S #1 (325 yd)", slots:[{tid:"T016",dist:325}] },
       { label:"Rabbit 12\" (385 yd)", slots:[{tid:"T049",dist:385}] },
-      { label:"Bobcat M (440 yd)", slots:[{tid:"T024",dist:440}] }
+      { label:"Square 12\" (475 yd)", slots:[{tid:"T056",dist:475}] }
     ]
   }
 ];
@@ -564,7 +563,7 @@ const PARKING = [
 // ============================================================
 // 4. STATE & HELPERS
 // ============================================================
-const STORAGE_KEY = "cameo_nrl_simple_v10";
+const STORAGE_KEY = "cameo_nrl_simple_v11";
 let stages = loadState();
 let currentTab = "stages";
 let stageFilter = "active";
